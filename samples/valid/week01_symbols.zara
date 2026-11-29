@@ -1,0 +1,42 @@
+// Week 1 sample Zara program: variable declarations and subprograms
+
+Integer totalStudents = 42;
+Integer maxCapacity = 50;
+Float passingMark = 50.5;
+Float averageScore;
+String courseCode = "CCS3207";
+Array<Integer> scores[5];
+Array<String> groupMembers = ["Brian", "Mercy", "Kevin", "Faith", "Dennis"];
+Stack<Integer> undoStack;
+Stack<String> callTrace;
+
+function computeScaledScore(Integer rawScore, Float weight): Float {
+    Float scaled = rawScore * weight;
+    return scaled;
+}
+
+function recordSubmission(String studentName, Array<Integer> studentScores, Stack<String> trace): Integer {
+    Integer latestScore = 80;
+    Integer remainingSlots = maxCapacity - 1;
+    if (latestScore > passingMark) {
+        String status = "PASS";
+    } else {
+        String status = "FAIL";
+    }
+    return remainingSlots;
+}
+
+function evaluateCohort(Integer totalStudents): String {
+    // Parameter totalStudents shadows the global variable
+    String summary = "ACTIVE";
+    totalStudents = 45;
+    return summary;
+}
+
+function main(): Integer {
+    Float weighted = computeScaledScore(80, 1.0);
+    averageScore = 74.5;
+    Integer remaining = recordSubmission("Brian", scores, callTrace);
+    String cohortStatus = evaluateCohort(totalStudents);
+    return 0;
+}
