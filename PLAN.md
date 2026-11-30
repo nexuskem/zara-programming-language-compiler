@@ -1,6 +1,6 @@
 # Zara Programming Language Compiler - Project Plan
 
-Course: CCS 3207 Compiler Construction (B.Sc. Computer Science, Year 3)
+Course: CCS 3207 Compiler Construction (B.Sc. Computer Science, Year 3.2)
 Project: Design and Implementation of the Zara Programming Language Compiler
 Duration: 11 Weeks
 Group Size: 5 Students
@@ -20,7 +20,7 @@ From [zara project.pdf](./zara%20project.pdf), our Zara compiler needs to suppor
 
 ---
 
-## 2. Initial Setup & Decisions (Before Week 1)
+## 2. Initial Setup & Decisions 
 
 ### Group & GitHub Checklist
 1. List all 5 members with registration numbers and assign a group leader to coordinate check-ins and reviews.
@@ -257,4 +257,3 @@ Aim for ~14 minutes total so we stay comfortably under the 15-minute limit:
 | 12:30 - 13:30 | 6. GitHub Tour | Group Leader | Repo structure, branches, PRs, and contributor history |
 | 13:30 - 14:30 | 7. Conclusion | Assigned member(s) | Summary, challenges we ran into, and lessons learned |
 
-Before recording: do a timed dry run, bump terminal font size so text is easy to read, and double-check audio for everyone.
