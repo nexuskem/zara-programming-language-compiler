@@ -1,0 +1,84 @@
+﻿
+COMPILER CONSTRUCTION GROUP 
+PROJECT – 2026 
+Programme: Bachelor of Science in Computer Science 
+Year of Study: Third Year 
+Course: CCS 3207 Compiler Construction 
+Project Title: Design and Implementation of the Zara Programming Language Compiler 
+Duration: 11 Weeks 
+Group Size: Exactly Five (5) Students 
+Development and Collaboration Platform: GitHub 
+Project Type: Group Assignment 
+PROJECT DESCRIPTION 
+Zara is a new programming language that supports the following features: 
+
+
+
+
+Implement semantic analysis for Zara, including type checking, scope management, function and 
+method validation, and array and stack type consistency. Test the semantic analyzer using 
+programs containing both correct and incorrect semantic constructs. 
+Week 6: Syntax-Directed Translation 
+Implement syntax-directed translation rules for Zara expressions, loops, and subprograms. Use 
+synthesized attributes to generate intermediate instructions and demonstrate the translation 
+process using sample Zara programs. 
+Week 7: Intermediate Representation 
+Develop a Three-Address Code (TAC) generator for Zara programs. Generate intermediate code 
+for arithmetic operations, control structures, and method calls. Test and verify the generated 
+intermediate instructions. 
+Week 8: Code Optimization 
+Implement constant folding, dead code elimination, and loop-invariant code motion. 
+Demonstrate how these techniques optimize the intermediate code generated in Week 7. 
+Compare the code before and after optimization. 
+Week 9: Object-Oriented Code 
+Extend the Zara compiler to support classes, inheritance, objects, and methods. Demonstrate 
+class hierarchies and either method overloading or inheritance. Test object creation and method 
+calls. 
+Week 10: Machine Code Generation 
+Extend the Zara compiler to generate low-level assembly or machine instructions for arithmetic 
+expressions, control flow, method calls, and object creation. Demonstrate how Zara programs are 
+translated into target instructions. 
+Week 11: Error Handling and Recovery 
+Implement lexical, syntax, and semantic error handling. Provide meaningful error messages and 
+appropriate recovery mechanisms. Test the compiler using Zara programs containing errors and 
+demonstrate the fully integrated compiler. 
+
+
+Each group must record and upload a video explaining and demonstrating the complete Zara 
+compiler project. 
+Maximum Video Duration: 15 Minutes 
+The video must clearly demonstrate the functionality of the developed compiler and explain how 
+the different phases of compiler construction have been implemented. 
+Video Presentation Requirements 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
