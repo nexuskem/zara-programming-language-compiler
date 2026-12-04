@@ -100,6 +100,30 @@ def parse_type_spec(
     return base_type, parsed_element
 
 
+def _normalize_parameters(parameters: Iterable[tuple[str, str]]) -> tuple[tuple[str, str], ...]:
+    """Validate and normalize (name, type) pairs for subprogram parameters."""
+    parsed_params: list[tuple[str, str]] = []
+    for p_name, p_type in parameters:
+        if not p_name or not p_name.strip():
+            raise SymbolTableError("Parameter name must not be empty.")
+        p_base, p_elem = parse_type_spec(p_type)
+        if p_base == DataType.VOID:
+            raise InvalidTypeError("Subprogram parameters cannot have type 'Void'.")
+        normalized_type = f"{p_base.value}<{p_elem.value}>" if p_elem is not None else p_base.value
+        parsed_params.append((p_name.strip(), normalized_type))
+    return tuple(parsed_params)
+
+
+def _parse_return_type(
+    return_type: str | DataType,
+    element_type: Optional[str | DataType] = None,
+) -> tuple[DataType, Optional[DataType]]:
+    """Parse a subprogram return type, keeping explicit element_type when not inline."""
+    ret_str = return_type.value if isinstance(return_type, DataType) else return_type.strip()
+    ret_elem = element_type if element_type is not None and "<" not in ret_str else None
+    return parse_type_spec(return_type, element_type=ret_elem)
+
+
 @dataclass
 class SymbolEntry:
     """Single entry stored in the symbol table."""
@@ -124,7 +148,12 @@ class SymbolEntry:
         """Format the symbol's type or function signature for printing."""
         if self.kind in (SymbolKind.FUNCTION, SymbolKind.METHOD):
             params = ", ".join(p_type for _, p_type in self.parameters)
-            ret = (self.return_type or self.data_type).value
+            ret_base = self.return_type or self.data_type
+            ret = (
+                f"{ret_base.value}<{self.element_type.value}>"
+                if self.element_type is not None
+                else ret_base.value
+            )
             return f"({params}) -> {ret}"
 
         base = self.data_type.value
@@ -210,7 +239,7 @@ class SymbolTable:
         resolved_return: Optional[DataType] = None
         if sym_kind in (SymbolKind.FUNCTION, SymbolKind.METHOD):
             if return_type is not None:
-                resolved_return, _ = parse_type_spec(return_type)
+                resolved_return, parsed_elem = _parse_return_type(return_type, element_type)
             else:
                 resolved_return = base_type
             base_type = resolved_return
@@ -221,11 +250,7 @@ class SymbolTable:
                 f"Symbol '{name}' is already declared in scope '{target_frame.name}'."
             )
 
-        parsed_params: list[tuple[str, str]] = []
-        for p_name, p_type in parameters:
-            p_base, p_elem = parse_type_spec(p_type)
-            normalized_type = f"{p_base.value}<{p_elem.value}>" if p_elem is not None else p_base.value
-            parsed_params.append((p_name, normalized_type))
+        parsed_params = _normalize_parameters(parameters)
 
         entry = SymbolEntry(
             name=name,
@@ -235,7 +260,7 @@ class SymbolTable:
             scope_level=target_frame.level,
             element_type=parsed_elem,
             size=size,
-            parameters=tuple(parsed_params),
+            parameters=parsed_params,
             return_type=resolved_return,
             value=value,
             initialized=initialized if initialized is not None else (value is not None),
@@ -269,9 +294,15 @@ class SymbolTable:
 
         if data_type is not None:
             new_base, new_elem = parse_type_spec(data_type, element_type=element_type)
+            if new_base == DataType.VOID and entry.kind not in (SymbolKind.FUNCTION, SymbolKind.METHOD):
+                raise InvalidTypeError(
+                    f"Only functions or methods may have type 'Void', not '{entry.kind.value}'."
+                )
             entry.data_type = new_base
             entry.element_type = new_elem
-        elif element_type is not None:
+            if entry.kind in (SymbolKind.FUNCTION, SymbolKind.METHOD) and return_type is None:
+                entry.return_type = new_base
+        elif element_type is not None and return_type is None:
             if entry.data_type not in (DataType.ARRAY, DataType.STACK):
                 raise InvalidTypeError(
                     f"Cannot set element_type on non-container symbol '{name}' of type '{entry.data_type.value}'."
@@ -294,11 +325,13 @@ class SymbolTable:
             entry.initialized = initialized
 
         if parameters is not None:
-            entry.parameters = tuple((p_name, str(p_type)) for p_name, p_type in parameters)
+            entry.parameters = _normalize_parameters(parameters)
 
         if return_type is not None:
-            resolved_ret, _ = parse_type_spec(return_type)
+            resolved_ret, resolved_ret_elem = _parse_return_type(return_type, element_type)
             entry.return_type = resolved_ret
+            entry.data_type = resolved_ret
+            entry.element_type = resolved_ret_elem
 
         if line is not None:
             entry.line = line

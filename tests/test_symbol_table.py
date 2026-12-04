@@ -61,6 +61,38 @@ class TestSymbolTableCoreOperations(unittest.TestCase):
         self.assertEqual(fn.parameters, (("qty", "Integer"), ("items", "Array<Float>")))
         self.assertEqual(fn.type_display, "(Integer, Array<Float>) -> Float")
 
+    def test_subprogram_container_return_types_and_param_validation(self) -> None:
+        st = SymbolTable()
+        fn = st.add(
+            "getScores",
+            "Array<Integer>",
+            kind=SymbolKind.FUNCTION,
+            parameters=[("items", "Stack< String >")],
+            return_type="Array<Integer>",
+            line=1,
+        )
+        self.assertEqual(fn.return_type, DataType.ARRAY)
+        self.assertEqual(fn.element_type, DataType.INTEGER)
+        self.assertEqual(fn.parameters, (("items", "Stack<String>"),))
+        self.assertEqual(fn.type_display, "(Stack<String>) -> Array<Integer>")
+
+        updated = st.update(
+            "getScores",
+            parameters=[("trace", "Array< Float >")],
+            return_type="Stack",
+            element_type="String",
+        )
+        self.assertEqual(updated.return_type, DataType.STACK)
+        self.assertEqual(updated.element_type, DataType.STRING)
+        self.assertEqual(updated.parameters, (("trace", "Array<Float>"),))
+        self.assertEqual(updated.type_display, "(Array<Float>) -> Stack<String>")
+
+        with self.assertRaises(InvalidTypeError):
+            st.update("getScores", parameters=[("bad", "Boolean")])
+
+        with self.assertRaises(InvalidTypeError):
+            st.update("getScores", parameters=[("bad", "Void")])
+
     def test_update_symbol_fields(self) -> None:
         st = SymbolTable()
         st.add("average", "Float", line=1)
