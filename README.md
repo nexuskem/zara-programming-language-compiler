@@ -40,10 +40,10 @@ python3 -m src.main week2 samples/valid/week02_lexer.zara
 - `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `week01_demo.py`, `week02_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs
 - `tests/` — Unit and sample integration tests
-- `docs/` — Language specification, technical report, contribution report, weekly updates, and architecture diagram (`architecture.svg`)
+- `docs/` — Language specification, technical report, contribution report, and weekly updates
 
 ## Architecture
 
-[![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler)
+[![Architecture diagram of nexuskem/zara-programming-language-compiler](https://gitdiagram.com/nexuskem/zara-programming-language-compiler/diagram.png?v=355e0f8c)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler?utm_source=readme&utm_medium=picture)
 
-Auto-updated on pushes to `main` via [update-diagram.yml](./.github/workflows/update-diagram.yml) (or locally with `python3 scripts/update_diagram.py`). Click the diagram to open [gitdiagram.com/nexuskem/zara-programming-language-compiler](https://gitdiagram.com/nexuskem/zara-programming-language-compiler).
+Interactive diagram: [gitdiagram.com/nexuskem/zara-programming-language-compiler](https://gitdiagram.com/nexuskem/zara-programming-language-compiler) (automatically cache-busted on pushes to `main` via [update-diagram.yml](./.github/workflows/update-diagram.yml); click **Regenerate** on GitDiagram after major updates to rebuild the hosted image).
