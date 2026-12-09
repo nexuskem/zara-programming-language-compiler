@@ -1,0 +1,10 @@
+// Sample Zara file with intentional lexical errors for Week 2 testing
+
+Integer badChar@ = 10;
+Float trailingDot = 12.;
+Float leadingDot = .75;
+Float doubleDot = 3.14.15;
+Integer mixedToken = 42items;
+Integer unsupportedOp = 5 + 3;
+String unclosedText = "missing closing quote;
+Integer currency$ = 100;
