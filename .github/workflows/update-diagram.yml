@@ -1,4 +1,4 @@
-name: Update README Architecture Diagram
+name: Update Architecture Diagram
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "src/**/*.py"
+      - "samples/**"
       - "scripts/update_diagram.py"
       - ".github/workflows/update-diagram.yml"
   workflow_dispatch:
@@ -25,17 +26,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate README architecture diagram
+      - name: Regenerate architecture diagram image
         run: python3 scripts/update_diagram.py
 
-      - name: Commit updated README if changed
+      - name: Commit updated diagram if changed
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet docs/architecture.svg; then
             echo "No diagram changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Update README architecture diagram [skip ci]"
+          git add docs/architecture.svg
+          git commit -m "Update architecture diagram [skip ci]"
           git push
