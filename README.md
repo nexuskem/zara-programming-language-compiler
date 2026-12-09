@@ -46,4 +46,3 @@ python3 -m src.main week2 samples/valid/week02_lexer.zara
 
 [![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler)
 
-Auto-updated on pushes to `main` via [update-diagram.yml](./.github/workflows/update-diagram.yml) (or locally with `python3 scripts/update_diagram.py`). Click the diagram to open [gitdiagram.com/nexuskem/zara-programming-language-compiler](https://gitdiagram.com/nexuskem/zara-programming-language-compiler).
