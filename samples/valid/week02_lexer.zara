@@ -1,0 +1,57 @@
+/* Week 2 sample Zara program
+   Exercises all keywords, data types, operators, delimiters, and literals. */
+
+Integer totalStudents = 42;
+Float passingMark = 50.5;
+String courseCode = "CCS3207";
+String escapedNote = "Status: \"READY\"\\v1";
+Array<Integer> scores[3];
+Stack<String> undoLog;
+
+class BaseRecord {
+    String label;
+
+    method getLabel(): String {
+        return this.label;
+    }
+}
+
+class StudentRecord extends BaseRecord {
+    Integer mark;
+
+    method initRecord(String name, Integer value): Void {
+        super.label = name;
+        this.mark = value;
+    }
+}
+
+function adjustScore(Integer raw, Float factor): Float {
+    Float scaled = raw * factor;
+    Float adjusted = scaled / 2.0 - 1.5;
+    return adjusted;
+}
+
+function main(): Integer {
+    // Identifier names that start with keyword prefixes should stay identifiers
+    Integer ifCount = 0;
+    Integer forLimit = 3;
+    StudentRecord rec = new StudentRecord();
+
+    if (totalStudents > 0) {
+        ifCount = 1;
+    } else {
+        ifCount = 0;
+    }
+
+    if (ifCount == 1) {
+        do {
+            forLimit = forLimit - 1;
+        } while (forLimit > 0);
+    }
+
+    for (Integer i = 2; i > 0; i = i - 1) {
+        scores[i] = i * 10;
+    }
+
+    return 0;
+}

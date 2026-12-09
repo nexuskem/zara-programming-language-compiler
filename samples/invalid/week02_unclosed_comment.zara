@@ -1,0 +1,5 @@
+// Unclosed block comment test case
+
+Integer validBefore = 1;
+/* This block comment starts on line 4 and never closes
+Integer unreachable = 2;

@@ -6,7 +6,8 @@ import argparse
 from pathlib import Path
 from typing import Optional
 
-from src.week01_demo import run_demo
+from src.week01_demo import run_demo as run_week1_demo
+from src.week02_demo import run_demo as run_week2_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -20,14 +21,24 @@ def build_parser() -> argparse.ArgumentParser:
         default="samples/valid/week01_symbols.zara",
         help="Path to a .zara source file",
     )
+
+    week2_parser = subparsers.add_parser("week2", help="Run Week 2 lexer demo")
+    week2_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week02_lexer.zara",
+        help="Path to a .zara source file",
+    )
     return parser
 
 
 def main(argv: Optional[list[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "week1":
-        run_demo(Path(args.source))
+        run_week1_demo(Path(args.source))
         return 0
+    if args.command == "week2":
+        return run_week2_demo(Path(args.source))
     return 1
 
 

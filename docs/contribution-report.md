@@ -19,4 +19,10 @@ Project: Zara Programming Language Compiler
 - Code: `src/symbol_table.py`, `src/week01_demo.py`, `src/main.py`
 - Samples and tests: `samples/valid/week01_symbols.zara`, `tests/test_symbol_table.py`
 - Docs: `docs/zara-spec.md`, `docs/technical-report.md`, `docs/weekly-updates/week-01.md`
-- Member commits / PR notes: *(fill in after merging)*
+- Member commits / PR notes: Merged into `main` via PR #1 (`week01/symbol-table`); follow-up fixes pushed to `week01/symbol-table`.
+
+### Week 2 - Lexical Analysis (`week02/lexer`)
+- Code: `src/lexer.py`, `src/week02_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week02_lexer.zara`, `samples/invalid/week02_lexical_errors.zara`, `samples/invalid/week02_unclosed_comment.zara`, `tests/test_lexer.py`
+- Docs: `docs/zara-spec.md`, `docs/technical-report.md`, `docs/weekly-updates/week-02.md`
+- Member commits / PR notes: Implemented on `week02/lexer`.
