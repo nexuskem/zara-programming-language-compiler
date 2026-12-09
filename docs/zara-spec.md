@@ -26,7 +26,27 @@ Project brief: [zara project.pdf](../zara%20project.pdf)
 
 ### Operators and Punctuation
 - Operators: `=` (assign), `*` (multiply), `/` (divide), `-` (subtract), `>` (greater than), `==` (equals)
-- Punctuation / delimiters: `;`, `,`, `:`, `.`, `(`, `)`, `{`, `}`, `[`, `]`, `<`, `>` (angle brackets are used in `Array<T>` and `Stack<T>` declarations)
+- Punctuation / delimiters: `;`, `,`, `:`, `.`, `(`, `)`, `{`, `}`, `[`, `]`, `<`, `>` (angle brackets are used in `Array<T>` and `Stack<T>` declarations; the parser tells apart `>` as greater-than vs closing angle bracket by context)
+
+### Token Types (Week 2 Lexer)
+
+| Category | Token Type | Pattern / Lexemes |
+| :--- | :--- | :--- |
+| Data Types | `INTEGER`, `FLOAT`, `STRING`, `ARRAY`, `STACK`, `VOID` | `Integer`, `Float`, `String`, `Array`, `Stack`, `Void` |
+| Control Keywords | `IF`, `ELSE`, `DO`, `WHILE`, `FOR` | `if`, `else`, `do`, `while`, `for` |
+| OOP / Subprogram Keywords | `FUNCTION`, `METHOD`, `CLASS`, `EXTENDS`, `NEW`, `RETURN`, `THIS`, `SUPER` | `function`, `method`, `class`, `extends`, `new`, `return`, `this`, `super` |
+| Identifiers | `IDENTIFIER` | `[A-Za-z_][A-Za-z0-9_]*` (excluding keywords) |
+| Literals | `INT_LITERAL`, `FLOAT_LITERAL`, `STRING_LITERAL` | `[0-9]+`, `[0-9]+\.[0-9]+`, `"([^"\\]|\\.)*"` |
+| Operators | `EQ`, `ASSIGN`, `MUL`, `DIV`, `MINUS`, `GT` | `==`, `=`, `*`, `/`, `-`, `>` |
+| Delimiters | `LT`, `SEMICOLON`, `COMMA`, `COLON`, `DOT`, `LPAREN`, `RPAREN`, `LBRACE`, `RBRACE`, `LBRACKET`, `RBRACKET` | `<`, `;`, `,`, `:`, `.`, `(`, `)`, `{`, `}`, `[`, `]` |
+| End of Input | `EOF` | End-of-file sentinel |
+
+Matching order notes:
+- Comments (`//...`, `/*...*/`) and whitespace are matched and skipped before operators like `/`.
+- `==` is matched before `=`.
+- Malformed numbers (e.g. `12.`, `.5`, `12.3.4`, `12abc`) are rejected before `FLOAT_LITERAL` / `INT_LITERAL`.
+- `FLOAT_LITERAL` is matched before `INT_LITERAL`.
+- Identifiers are matched as a full word first, then checked against the keyword map so names like `ifCount` stay `IDENTIFIER`.
 
 ---
 
