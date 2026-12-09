@@ -9,7 +9,8 @@ This report tracks the design and implementation of each compiler phase across W
 The compiler is structured as Python modules under `src/`:
 - Language spec: [docs/zara-spec.md](./zara-spec.md)
 - Symbol table (`src/symbol_table.py`): scoped symbol storage used across front-end and semantic passes
-- Upcoming phases: lexer (Week 2), top-down and bottom-up parsers (Weeks 3-4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Lexer (`src/lexer.py`): regex-based scanner converting `.zara` source text into positioned tokens
+- Upcoming phases: top-down and bottom-up parsers (Weeks 3-4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -32,3 +33,17 @@ Each declared identifier is stored as a `SymbolEntry` with:
 
 ### Week 1 Testing
 `samples/valid/week01_symbols.zara` declares global variables for all five types along with four functions (`computeScaledScore`, `recordSubmission`, `evaluateCohort`, `main`), demonstrating subprogram parameters, variable shadowing, nested `if`/`else` scopes, and updates. Both unit tests and sample verification tests live in `tests/test_symbol_table.py`.
+
+---
+
+## 3. Week 2: Lexical Analysis
+
+### Token Model and Pattern Ordering
+`src/lexer.py` defines `TokenType`, `Token(type, lexeme, line, column, literal)`, and `Lexer`, driven by a single compiled regular-expression table (`_TOKEN_SPEC`). Patterns are ordered longest-match-first so lexical ambiguities resolve cleanly:
+- Single-line (`// ...`) and multi-line (`/* ... */`) comments are consumed before `/` (division).
+- `==` is matched before `=`.
+- Malformed numbers (`12.`, `.5`, `12.3.4`, `42abc`) are matched and flagged before `FLOAT_LITERAL` and `INT_LITERAL`, and floats are matched before integers.
+- Full identifier words (`[A-Za-z_][A-Za-z0-9_]*`) are matched before checking the `KEYWORDS` map so identifiers like `ifCount` are not split at keyword prefixes.
+
+### Error Detection and Week 2 Testing
+When scanning fails on unexpected characters, malformed numbers, unclosed string literals, or unclosed block comments, `Lexer` records a `LexicalError` with exact 1-based line and column coordinates and continues scanning the rest of the file. Calling `tokenize()` raises `LexerError` if any errors were collected, while `tokenize(raise_on_error=False)` returns the token stream alongside `lexer.errors` for reporting. Unit and sample integration tests live in `tests/test_lexer.py` against `samples/valid/week02_lexer.zara` and `samples/invalid/`.

@@ -31,10 +31,13 @@ python3 -m unittest discover -s tests -v
 
 # Run the Week 1 symbol table demo
 python3 -m src.main week1 samples/valid/week01_symbols.zara
+
+# Run the Week 2 lexer demo
+python3 -m src.main week2 samples/valid/week02_lexer.zara
 ```
 
 ## Project Layout
-- `src/` — Compiler modules (`symbol_table.py`, `week01_demo.py`, `main.py`)
+- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `week01_demo.py`, `week02_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs
 - `tests/` — Unit and sample integration tests
 - `docs/` — Language specification, technical report, contribution report, and weekly updates
