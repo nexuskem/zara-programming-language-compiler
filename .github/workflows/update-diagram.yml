@@ -1,4 +1,4 @@
-name: Refresh GitDiagram README Link
+name: Update Architecture Diagram
 
 on:
   push:
@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh GitDiagram cache-buster in README
+      - name: Regenerate architecture diagram image
         run: python3 scripts/update_diagram.py
 
-      - name: Commit updated README if changed
+      - name: Commit updated diagram if changed
         run: |
-          if git diff --quiet README.md; then
-            echo "No README diagram update needed."
+          if git diff --quiet docs/architecture.svg; then
+            echo "No diagram changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Refresh GitDiagram link in README [skip ci]"
+          git add docs/architecture.svg
+          git commit -m "Update architecture diagram [skip ci]"
           git push

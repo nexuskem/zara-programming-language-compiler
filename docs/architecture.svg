@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 624" width="748" height="624" role="img" aria-label="Architecture diagram of nexuskem/zara-programming-language-compiler">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e5a95d"/>
+    </marker>
+  </defs>
+  <rect width="748" height="624" rx="8" fill="#16161d"/>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <path d="M 373.8 126.0 L 373.8 210.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="308.0" y="157.0" width="131.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="373.8" y="172.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">runs week1, week2</text>
+  <path d="M 361.8 274.0 L 361.8 306.0 Q 361.8 316.0 351.8 316.0 L 262.8 316.0 Q 252.8 316.0 252.8 326.0 L 252.8 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="197.2" y="324.0" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="252.8" y="339.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 385.8 274.0 L 385.8 306.0 Q 385.8 316.0 395.8 316.0 L 484.8 316.0 Q 494.8 316.0 494.8 326.0 L 494.8 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="439.2" y="324.0" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="494.8" y="339.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 240.8 422.0 L 240.8 454.0 Q 240.8 464.0 230.8 464.0 L 159.2 464.0 Q 149.2 464.0 149.2 474.0 L 149.2 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="76.6" y="472.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="149.2" y="487.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 506.8 422.0 L 506.8 456.5 Q 506.8 466.5 516.8 466.5 L 601.6 466.5 Q 611.6 466.5 611.6 476.5 L 611.6 511.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="549.2" y="475.8" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="611.6" y="490.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 264.8 422.0 L 264.8 452.5 Q 264.8 462.5 274.8 462.5 L 365.0 462.5 Q 375.0 462.5 375.0 472.5 L 375.0 511.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="271.1" y="451.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="319.9" y="466.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 482.8 422.0 L 482.8 460.5 Q 482.8 470.5 472.8 470.5 L 409.0 470.5 Q 399.0 470.5 399.0 480.5 L 399.0 511.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="392.1" y="459.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="440.9" y="474.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <circle cx="373.8" cy="80.0" r="46.0" fill="#e0e7ff" stroke="#6366f1" stroke-width="2.2"/>
+  <text x="373.8" y="85.0" text-anchor="middle" fill="#312e81" font-size="14" font-weight="600">Developer</text>
+  <rect x="517.6" y="513.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="611.6" y="540.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Lexer</text>
+  <text x="611.6" y="558.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/lexer.py]</text>
+  <rect x="279.8" y="212.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="373.8" y="239.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">CLI Entry</text>
+  <text x="373.8" y="257.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/main.py]</text>
+  <path d="M 42.0 518.0 L 42.0 570.0 A 107.2 10.0 0 0 0 256.4 570.0 L 256.4 518.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <ellipse cx="149.2" cy="518.0" rx="107.2" ry="10.0" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+  <text x="149.2" y="545.0" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="600">Scoped Symbol Table</text>
+  <text x="149.2" y="562.0" text-anchor="middle" fill="#92400e" font-size="11.5">[src/symbol_table.py]</text>
+  <rect x="149.8" y="360.0" width="206.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="252.8" y="387.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Week01 Demo</text>
+  <text x="252.8" y="405.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/week01_demo.py]</text>
+  <rect x="391.8" y="360.0" width="206.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="494.8" y="387.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Week02 Demo</text>
+  <text x="494.8" y="405.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/week02_demo.py]</text>
+  <rect x="292.4" y="513.0" width="189.2" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="387.0" y="540.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Sample Zara Source</text>
+  <text x="387.0" y="558.0" text-anchor="middle" fill="#115e59" font-size="11.5">[samples/*.zara]</text>
+  <text x="373.8" y="610.0" text-anchor="middle" fill="#9ca3af" font-size="11.5">gitdiagram.com/nexuskem/zara-programming-language-compiler</text>
+  </g>
+</svg>
