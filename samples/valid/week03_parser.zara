@@ -1,0 +1,49 @@
+// Week 3 sample Zara program: expressions, conditionals, loops, and subprograms
+
+Integer maxAttempts = 3;
+Float passingMark = 50.5;
+String courseCode = "CCS3207";
+Array<Integer> rawScores[4];
+Array<String> studentNames = ["Brian", "Mercy", "Kevin", "Faith"];
+Stack<Integer> auditStack;
+
+function scaleScore(Integer raw, Float weight): Float {
+    Float adjusted = (raw - 5) * weight / 2.0;
+    return adjusted;
+}
+
+function classifyScore(Float score): String {
+    String grade = "FAIL";
+    if (score > 75.0) {
+        grade = "DISTINCTION";
+    } else if (score > passingMark) {
+        grade = "PASS";
+    } else {
+        grade = "FAIL";
+    }
+    return grade;
+}
+
+function main(): Integer {
+    Integer countdown = maxAttempts;
+    Integer idx = 0;
+
+    for (Integer i = 3; i > 0; i = i - 1) {
+        rawScores[i] = i * 25 - 5;
+        auditStack.push(rawScores[i]);
+    }
+
+    do {
+        countdown = countdown - 1;
+    } while (countdown > 0);
+
+    if (countdown == 0) {
+        Float scaled = scaleScore(rawScores[1], 1.5);
+        String outcome = classifyScore(scaled);
+    }
+
+    Integer a;
+    Integer b;
+    a = b = 10 - 2 * 3;
+    return 0;
+}
