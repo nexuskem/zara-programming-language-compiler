@@ -8,6 +8,7 @@ from typing import Optional
 
 from src.week01_demo import run_demo as run_week1_demo
 from src.week02_demo import run_demo as run_week2_demo
+from src.week03_demo import run_demo as run_week3_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,6 +30,14 @@ def build_parser() -> argparse.ArgumentParser:
         default="samples/valid/week02_lexer.zara",
         help="Path to a .zara source file",
     )
+
+    week3_parser = subparsers.add_parser("week3", help="Run Week 3 top-down parser demo")
+    week3_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week03_parser.zara",
+        help="Path to a .zara source file",
+    )
     return parser
 
 
@@ -39,6 +48,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 0
     if args.command == "week2":
         return run_week2_demo(Path(args.source))
+    if args.command == "week3":
+        return run_week3_demo(Path(args.source))
     return 1
 
 
