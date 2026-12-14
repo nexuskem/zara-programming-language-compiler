@@ -26,3 +26,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week02_lexer.zara`, `samples/invalid/week02_lexical_errors.zara`, `samples/invalid/week02_unclosed_comment.zara`, `tests/test_lexer.py`
 - Docs: `docs/zara-spec.md`, `docs/technical-report.md`, `docs/weekly-updates/week-02.md`
 - Member commits / PR notes: Implemented on `week02/lexer`.
+
+### Week 3 - Syntax Analysis: Top-Down Parsing (`week03/syntax-analysis-top-down`)
+- Code: `src/parser.py`, `src/week03_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week03_parser.zara`, `samples/invalid/week03_syntax_errors.zara`, `tests/test_parser.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-03.md`, `README.md`
+- Member commits / PR notes: Prepared locally on `week03/syntax-analysis-top-down` (not pushed).
