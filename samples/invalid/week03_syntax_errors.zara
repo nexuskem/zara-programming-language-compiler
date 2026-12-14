@@ -1,0 +1,21 @@
+// Week 3 invalid Zara sample: syntax errors for parser recovery tests
+
+Integer brokenCount = 10
+String missingSemi = "oops";
+
+function badHeader(Integer x) {
+    if (x > 0 {
+        x = x - 1;
+    }
+
+    do {
+        x = x - 1;
+    } while (x > 0)
+
+    for (Integer i = 0; i > 0) {
+        x = i;
+    }
+
+    10 = x;
+    return x;
+}

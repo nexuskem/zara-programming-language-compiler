@@ -10,7 +10,8 @@ The compiler is structured as Python modules under `src/`:
 - Language spec: [docs/zara-spec.md](./zara-spec.md)
 - Symbol table (`src/symbol_table.py`): scoped symbol storage used across front-end and semantic passes
 - Lexer (`src/lexer.py`): regex-based scanner converting `.zara` source text into positioned tokens
-- Upcoming phases: top-down and bottom-up parsers (Weeks 3-4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Top-down parser (`src/parser.py`): recursive descent parser converting tokens into an AST and populating scopes in `SymbolTable`
+- Upcoming phases: bottom-up parser (Week 4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -47,3 +48,16 @@ Each declared identifier is stored as a `SymbolEntry` with:
 
 ### Error Detection and Week 2 Testing
 When scanning fails on unexpected characters, malformed numbers, unclosed string literals, or unclosed block comments, `Lexer` records a `LexicalError` with exact 1-based line and column coordinates and continues scanning the rest of the file. Calling `tokenize()` raises `LexerError` if any errors were collected, while `tokenize(raise_on_error=False)` returns the token stream alongside `lexer.errors` for reporting. Unit and sample integration tests live in `tests/test_lexer.py` against `samples/valid/week02_lexer.zara` and `samples/invalid/`.
+
+---
+
+## 4. Week 3: Syntax Analysis – Top-Down Parsing
+
+### Grammar Transformation and AST Model
+`src/parser.py` implements an LL recursive descent parser (`Parser`) over the `Token` stream produced by `src/lexer.py`. Left recursion is eliminated across binary and postfix productions by factoring each precedence level into iterative `while` loops:
+- `assignment` (`=`, right-associative) -> `equality` (`==`) -> `relational` (`>`) -> `additive` (`-`) -> `multiplicative` (`*`, `/`) -> `unary` (`-`) -> `postfix` (`()`, `[]`, `.`) -> `primary`.
+- Statements cover blocks (`{ ... }`), declarations (`Integer`, `Float`, `String`, `Array<T>`, `Stack<T>`, class types), `if-else` (resolving dangling `else` to the nearest `if`), `for`, `do-while`, `while`, `return`, and expression statements.
+- Top-level declarations cover functions, classes (`extends`), and methods, producing typed frozen `@dataclass` AST nodes (`Program`, `VarDecl`, `FunctionDecl`, `ClassDecl`, `MethodDecl`, `IfStmt`, `ForStmt`, `DoWhileStmt`, `BinaryExpr`, `AssignExpr`, `CallExpr`, `IndexExpr`, `MemberExpr`, etc.).
+
+### Symbol Table Integration, Recovery, and Testing
+When passed an optional `SymbolTable`, `Parser` opens and closes scopes for classes, functions, methods, blocks, and `for` headers while recording declared symbols and parameters. On syntax errors, `Parser` records `SyntaxErrorItem` entries with line/column coordinates and recovers via panic-mode synchronization to `;`, `}`, or statement/declaration starters so multiple errors are collected in one pass when `raise_on_error=False`. Tests live in `tests/test_parser.py` alongside `samples/valid/week03_parser.zara` and `samples/invalid/week03_syntax_errors.zara`.
