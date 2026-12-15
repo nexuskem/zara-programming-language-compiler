@@ -1,11 +1,4 @@
 __pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.coverage
-htmlcov/
+*.pyc
 .venv/
-venv/
-.~lock.*
-*.swp
-.DS_Store
+.vscode/
