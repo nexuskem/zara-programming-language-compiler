@@ -32,3 +32,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week03_parser.zara`, `samples/invalid/week03_syntax_errors.zara`, `tests/test_parser.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-03.md`, `README.md`
 - Member commits / PR notes: Prepared locally on `week03/syntax-analysis-top-down` (not pushed).
+
+### Week 6 - Syntax-Directed Translation (`week06/syntax-directed-translation`)
+- Code: `src/sdt.py`, `src/week06_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week06_sdt.zara`, `tests/test_sdt.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-06.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Implemented on `week06/syntax-directed-translation`.

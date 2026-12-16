@@ -1,0 +1,55 @@
+// Week 6 sample Zara program: Syntax-Directed Translation (expressions, loops, and subprograms)
+
+Integer passingMark = 50;
+Float scaleFactor = 1.5;
+Array<Integer> scores[4];
+Stack<Integer> history;
+
+function computeWeighted(Integer raw, Float weight): Float {
+    Float adjusted = (raw - 5) * weight / 2.0;
+    return adjusted;
+}
+
+function logBanner(String tag): Void {
+    String label = tag;
+}
+
+function main(): Integer {
+    Integer total = 0;
+    Integer count = 4;
+
+    logBanner("WEEK6_SDT");
+
+    // For-loop with array element assignment and stack push
+    for (Integer i = 3; i > 0; i = i - 1) {
+        scores[i] = i * 20 - 5;
+        history.push(scores[i]);
+    }
+
+    // While-loop
+    Integer idx = 3;
+    while (idx > 0) {
+        total = total - -scores[idx];
+        idx = idx - 1;
+    }
+
+    // Do-while loop
+    do {
+        count = count - 1;
+    } while (count > 0);
+
+    // Conditional with relational, equality, and function calls
+    Float topScaled = computeWeighted(scores[2], scaleFactor);
+    if (topScaled > passingMark) {
+        Integer bonus = 10;
+        total = total - -bonus;
+    } else {
+        total = total - 5;
+    }
+
+    if (count == 0) {
+        Integer topItem = history.pop();
+    }
+
+    return total;
+}
