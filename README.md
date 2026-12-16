@@ -37,15 +37,18 @@ python3 -m src.main week2 samples/valid/week02_lexer.zara
 
 # Run the Week 3 top-down parser demo
 python3 -m src.main week3 samples/valid/week03_parser.zara
+
+# Run the Week 4 bottom-up shift-reduce parser demo
+python3 -m src.main week4 samples/valid/week04_bottom_up.zara
 ```
 
 ## Project Layout
-- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `week01_demo.py`, `week02_demo.py`, `week03_demo.py`, `main.py`)
+- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `bottom_up_parser.py`, `week01_demo.py`, `week02_demo.py`, `week03_demo.py`, `week04_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs
 - `tests/` — Unit and sample integration tests
 - `docs/` — Language specification, technical report, contribution report, weekly updates, and architecture diagram (`architecture.svg`)
 
 ## Architecture
 
-[![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler)
+[![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler).
 

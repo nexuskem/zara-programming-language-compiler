@@ -1,0 +1,13 @@
+// Week 4 invalid Zara sample: syntax errors for bottom-up shift-reduce parser
+
+Integer broken = 15
+String nextVar = "recovered";
+
+function brokenControl(Integer n): Integer {
+    if (n > 0 {
+        n = n - 1;
+    }
+
+    25 = n;
+    return n;
+}

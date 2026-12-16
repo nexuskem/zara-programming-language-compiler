@@ -11,7 +11,8 @@ The compiler is structured as Python modules under `src/`:
 - Symbol table (`src/symbol_table.py`): scoped symbol storage used across front-end and semantic passes
 - Lexer (`src/lexer.py`): regex-based scanner converting `.zara` source text into positioned tokens
 - Top-down parser (`src/parser.py`): recursive descent parser converting tokens into an AST and populating scopes in `SymbolTable`
-- Upcoming phases: bottom-up parser (Week 4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Bottom-up parser (`src/bottom_up_parser.py`): shift-reduce (LR) parser producing matching AST nodes, `SymbolTable` entries, and step-by-step parse traces
+- Upcoming phases: semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -61,3 +62,20 @@ When scanning fails on unexpected characters, malformed numbers, unclosed string
 
 ### Symbol Table Integration, Recovery, and Testing
 When passed an optional `SymbolTable`, `Parser` opens and closes scopes for classes, functions, methods, blocks, and `for` headers while recording declared symbols and parameters. On syntax errors, `Parser` records `SyntaxErrorItem` entries with line/column coordinates and recovers via panic-mode synchronization to `;`, `}`, or statement/declaration starters so multiple errors are collected in one pass when `raise_on_error=False`. Tests live in `tests/test_parser.py` alongside `samples/valid/week03_parser.zara` and `samples/invalid/week03_syntax_errors.zara`.
+
+---
+
+## 5. Week 4: Syntax Analysis – Bottom-Up Parsing
+
+### Shift-Reduce Parsing and Trace Output
+`src/bottom_up_parser.py` implements `ShiftReduceParser`, a bottom-up shift-reduce (LR) parser over `Token` streams from `src/lexer.py` that builds the same AST hierarchy (`Program`, `VarDecl`, `FunctionDecl`, `ClassDecl`, `MethodDecl`, `IfStmt`, `ForStmt`, `DoWhileStmt`, `WhileStmt`, expressions) and `SymbolTable` entries as the Week 3 top-down parser. Every step is recorded as a `TraceStep(step, action, stack, lookahead, production)` with `SHIFT`, `REDUCE`, `ACCEPT`, and `ERROR` transitions formatted by `format_trace()`.
+
+### Conflict Resolution Strategy
+Shift/reduce and context conflicts are resolved explicitly in `_should_reduce` and `_find_reduction`:
+- **Operator precedence & associativity:** Postfix (`()`, `[]`, `.`) > unary (`-`) > multiplicative (`*`, `/`) > subtractive (`-`) > relational (`>`) > equality (`==`) > assignment (`=`). Left-associative binary levels reduce before shifting equal/lower-precedence lookaheads, while assignment (`=`) shifts on `=` for right-associativity and validates l-value targets.
+- **Dangling `else`:** When the stack ends with `IF LPAREN Expr RPAREN Stmt` and lookahead is `ELSE`, `SHIFT` wins over `REDUCE` so `else` binds to the nearest inner `if`.
+- **Unary vs binary `-`:** `UnaryExpr -> MINUS UnaryExpr` reduces only when the symbol beneath `MINUS` is not `SubExpr`.
+- **Declarations, calls, and containers:** `TypeSpec IDENTIFIER` shifts `[` or `=` before reducing `VarDeclCore`, `>` closes `Array<T>`/`Stack<T>` rather than triggering relational reduction, and `ClassMember`/`Stmt`/`TopItem` reductions are gated by class-body and block/top-level context.
+
+### Error Recovery and Week 4 Testing
+On invalid shifts or unexpected `EOF`, `ShiftReduceParser` logs `SyntaxErrorItem` coordinates and synchronizes via panic-mode stack unwinding and token skipping to `;` or statement/declaration starters. Unit and AST/symbol-table equivalence tests live in `tests/test_bottom_up_parser.py` against `samples/valid/week04_bottom_up.zara`, `samples/invalid/week04_bottom_up_errors.zara`, and all Week 1–3 samples.

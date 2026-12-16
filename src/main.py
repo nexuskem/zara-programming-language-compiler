@@ -9,6 +9,7 @@ from typing import Optional
 from src.week01_demo import run_demo as run_week1_demo
 from src.week02_demo import run_demo as run_week2_demo
 from src.week03_demo import run_demo as run_week3_demo
+from src.week04_demo import run_demo as run_week4_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -38,6 +39,19 @@ def build_parser() -> argparse.ArgumentParser:
         default="samples/valid/week03_parser.zara",
         help="Path to a .zara source file",
     )
+    week4_parser = subparsers.add_parser("week4", help="Run Week 4 bottom-up parser demo")
+    week4_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week04_bottom_up.zara",
+        help="Path to a .zara source file",
+    )
+    week4_parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Optional maximum number of trace rows to print",
+    )
     return parser
 
 
@@ -50,6 +64,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return run_week2_demo(Path(args.source))
     if args.command == "week3":
         return run_week3_demo(Path(args.source))
+    if args.command == "week4":
+        return run_week4_demo(Path(args.source), max_trace_steps=args.limit)
     return 1
 
 
