@@ -222,6 +222,10 @@ class SyntaxDirectedTranslator:
         for scope in reversed(self._scopes):
             if name in scope:
                 return scope[name]
+        if self._current_class:
+            inherited = self._lookup_class_member(self._current_class, name, is_method=False)
+            if inherited is not None:
+                return inherited
         if self.symbol_table is not None:
             entry = self.symbol_table.get(name)
             if entry is not None:
@@ -646,7 +650,7 @@ class SyntaxDirectedTranslator:
         code = left_attr.code + right_attr.code + emitted
 
         if node.operator in (">", "=="):
-            res_type: Optional[str] = "Integer"
+            res_type: Optional[str] = "Boolean"
         elif "Float" in (left_attr.data_type, right_attr.data_type):
             res_type = "Float"
         elif left_attr.data_type == "Integer" and right_attr.data_type == "Integer":
@@ -690,6 +694,8 @@ class SyntaxDirectedTranslator:
         if isinstance(node.callee, IdentifierExpr):
             fn_name = node.callee.name
             ret_type = self._functions.get(fn_name)
+            if ret_type is None and self._current_class:
+                ret_type = self._lookup_class_member(self._current_class, fn_name, is_method=True)
             if ret_type == "Void":
                 call_instr = f"call {fn_name}, {argc}"
                 place = ""
@@ -743,7 +749,7 @@ class SyntaxDirectedTranslator:
             if method_name in ("pop", "peek"):
                 return elem_type
             if method_name == "isEmpty":
-                return "Integer"
+                return "Boolean"
         if receiver_type in self._classes:
             return self._lookup_class_member(receiver_type, method_name, is_method=True)
         return None

@@ -11,6 +11,7 @@ from src import main as cli_main
 from src import week06_demo
 from src.lexer import Lexer
 from src.parser import (
+    BinaryExpr,
     DoWhileStmt,
     ForStmt,
     FunctionDecl,
@@ -260,6 +261,24 @@ class TestSDTSubprogramsAndClasses(unittest.TestCase):
         self.assertIn("t6 = call_method st, pop, 0", instr_text)
         self.assertIn("t7 = call_method st, isEmpty, 0", instr_text)
 
+        fn_main = next(n for n in result.program.body if isinstance(n, FunctionDecl) and n.name == "main")
+        empty_decl = fn_main.body.statements[-2]
+        self.assertEqual(result.node_attributes[id(empty_decl.initializer)].data_type, "Boolean")
+
+    def test_boolean_comparison_type_matches_week5_spec(self) -> None:
+        result = translate_source(
+            """
+            Integer a = 5;
+            Integer b = 2;
+            if (a > b) {
+                a = b;
+            }
+            """
+        )
+        if_node = next(n for n in result.program.body if isinstance(n, IfStmt))
+        self.assertIsInstance(if_node.condition, BinaryExpr)
+        self.assertEqual(result.node_attributes[id(if_node.condition)].data_type, "Boolean")
+
     def test_scope_shadowing_resolves_inner_type(self) -> None:
         result = translate_source(
             """
@@ -320,7 +339,11 @@ class TestSDTTraceSamplesAndCLI(unittest.TestCase):
         self.assertIn("=== Generated Intermediate Instructions ===", out2)
 
     def test_week06_demo_handles_invalid_files(self) -> None:
-        for bad_name in ("week02_lexical_errors.zara", "week03_syntax_errors.zara"):
+        for bad_name in (
+            "week02_lexical_errors.zara",
+            "week03_syntax_errors.zara",
+            "week05_semantic_errors.zara",
+        ):
             bad_path = REPO_ROOT / "samples" / "invalid" / bad_name
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):

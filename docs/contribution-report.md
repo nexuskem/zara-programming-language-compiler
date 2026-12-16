@@ -33,6 +33,18 @@ Project: Zara Programming Language Compiler
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-03.md`, `README.md`
 - Member commits / PR notes: Prepared locally on `week03/syntax-analysis-top-down` (not pushed).
 
+### Week 4 - Syntax Analysis: Bottom-Up Parsing (`week04/bottom-up`)
+- Code: `src/bottom_up_parser.py`, `src/week04_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week04_bottom_up.zara`, `samples/invalid/week04_bottom_up_errors.zara`, `tests/test_bottom_up_parser.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-04.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Shift-reduce LR parser, trace formatter, conflict resolution, and Week 1–4 AST/symbol-table parity verified.
+
+### Week 5 - Semantic Analysis (`week05/semantic-analysis`)
+- Code: `src/semantic_analyzer.py`, `src/week05_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week05_semantics.zara`, `samples/invalid/week05_semantic_errors.zara`, `tests/test_semantic_analyzer.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-05.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Scoped type checker with declaration, expression, subprogram, class, array, and stack validation, multi-error recovery, and the `week5` CLI/demo.
+
 ### Week 6 - Syntax-Directed Translation (`week06/syntax-directed-translation`)
 - Code: `src/sdt.py`, `src/week06_demo.py`, `src/main.py`
 - Samples and tests: `samples/valid/week06_sdt.zara`, `tests/test_sdt.py`

@@ -14,6 +14,7 @@ from src.sdt import (
     format_instructions,
     format_trace,
 )
+from src.semantic_analyzer import SemanticAnalyzer, format_errors as format_semantic_errors
 from src.symbol_table import SymbolTable
 
 
@@ -35,6 +36,12 @@ def run_demo(source_path: Path, *, show_trace: bool = True) -> int:
     if parser.errors:
         print(f"Syntax errors found: {len(parser.errors)}")
         print(format_parse_errors(parser.errors))
+        return 1
+
+    sem_result = SemanticAnalyzer(program, source=source_text, raise_on_error=False).analyze()
+    if sem_result.errors:
+        print(f"Semantic errors found: {len(sem_result.errors)}")
+        print(format_semantic_errors(sem_result.errors))
         return 1
 
     translator = SyntaxDirectedTranslator(symbol_table=symbol_table)
