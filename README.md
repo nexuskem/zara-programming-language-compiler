@@ -56,5 +56,14 @@ python3 -m src.main week6 samples/valid/week06_sdt.zara
 
 ## Architecture
 
+The Zara compiler follows a modular multi-phase pipeline orchestrated by `src/main.py`:
+
+1. **Lexical Analysis (`src/lexer.py`)** — Scans `.zara` source into positioned tokens while flagging lexical errors.
+2. **Syntax Analysis (`src/parser.py`, `src/bottom_up_parser.py`)** — Builds the typed AST and populates scoped entries in **Scoped Symbol Table (`src/symbol_table.py`)** via recursive-descent (Week 3) or shift-reduce LR parsing (Week 4).
+3. **Semantic Analysis (`src/semantic_analyzer.py`)** — Performs two-pass scoped type checking, subprogram/container validation, class hierarchy verification, and multi-error recovery (Week 5).
+4. **Syntax-Directed Translation (`src/sdt.py`)** — Evaluates the AST bottom-up using synthesized attributes (`.place`, `.code`, `.labels`) to emit intermediate instructions with step-by-step trace output (Week 6).
+
+*(Auto-generated from the module import graph via `python3 scripts/update_diagram.py`)*
+
 [![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler).
 

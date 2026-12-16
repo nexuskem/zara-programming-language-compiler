@@ -233,6 +233,15 @@ def build_graph(
                     kind="module",
                 )
             )
+        elif key == "sdt":
+            nodes.append(
+                DiagramNode(
+                    node_id=_node_id(key),
+                    title="Syntax-Directed Translator",
+                    subtitle=f"[{rel_path}]",
+                    kind="module",
+                )
+            )
         else:
             pretty = key.replace(".", " / ").replace("_", " ").title()
             nodes.append(
