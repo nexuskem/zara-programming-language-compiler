@@ -1,4 +1,4 @@
-# Zara Programming Language Compiler - Syntax Analysis (Bottom-Up)
+# Zara Programming Language Compiler - Week 4: Syntax Analysis (Bottom-Up)
 
 Week 4 task: **Syntax Analysis - Bottom-Up Parsing**. A shift-reduce **SLR(1)** parser for the
 Zara language supporting arithmetic expressions, conditionals and loops, with parsing-conflict
@@ -31,6 +31,10 @@ scripts/                             run_samples.py, generate_diagram.py
 src/                                 lexer, grammar, lr_table, parser, ast_nodes, main
 tests/                               unit tests
 ```
+
+## Week 4 work
+
+See [docs/weekly-updates/week-04.md](docs/weekly-updates/week-04.md) for the weekly implementation report.
 
 ## Architecture
 

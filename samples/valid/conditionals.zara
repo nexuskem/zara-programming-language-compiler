@@ -1,0 +1,6 @@
+let a = 10;
+if (a > 5 && a != 7) {
+    print a;
+} else {
+    print 0;
+}

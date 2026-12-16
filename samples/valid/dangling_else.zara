@@ -1,0 +1,4 @@
+// 'else' binds to the NEAREST 'if' (shift wins over reduce)
+let a = 1;
+let b = 2;
+if (a < b) if (b < 3) print 1; else print 2;
