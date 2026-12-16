@@ -44,3 +44,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week05_semantics.zara`, `samples/invalid/week05_semantic_errors.zara`, `tests/test_semantic_analyzer.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-05.md`, `docs/architecture.svg`, `README.md`
 - Member commits / PR notes: Scoped type checker with declaration, expression, subprogram, class, array, and stack validation, multi-error recovery, and the `week5` CLI/demo.
+
+### Week 6 - Syntax-Directed Translation (`week06/syntax-directed-translation`)
+- Code: `src/sdt.py`, `src/week06_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week06_sdt.zara`, `tests/test_sdt.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-06.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Implemented on `week06/syntax-directed-translation`.

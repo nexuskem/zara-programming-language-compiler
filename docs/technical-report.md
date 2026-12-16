@@ -13,7 +13,8 @@ The compiler is structured as Python modules under `src/`:
 - Top-down parser (`src/parser.py`): recursive descent parser converting tokens into an AST and populating scopes in `SymbolTable`
 - Bottom-up parser (`src/bottom_up_parser.py`): shift-reduce (LR) parser producing matching AST nodes, `SymbolTable` entries, and step-by-step parse traces
 - Semantic analyzer (`src/semantic_analyzer.py`): scoped type checker validating declarations, expressions, subprograms, classes, arrays, and stacks
-- Upcoming phases: SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Syntax-directed translator (`src/sdt.py`): post-order attribute evaluator computing synthesized `.place`, `.code`, and control-flow labels
+- Upcoming phases: TAC lowering (Week 7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -99,3 +100,16 @@ On invalid shifts or unexpected `EOF`, `ShiftReduceParser` logs `SyntaxErrorItem
 
 ### Error Recovery and Week 5 Testing
 Every check records a `SemanticErrorItem` with line/column coordinates and the offending source line instead of stopping at the first problem, so one pass reports multiple errors. `analyze_source()` and `SemanticAnalyzer.analyze()` raise `SemanticError` unless `raise_on_error=False`. Tests in `tests/test_semantic_analyzer.py` cover valid Week 1–5 samples, the `week5` CLI/demo, duplicate and undeclared symbols, type mismatches, argument and return validation, array/stack consistency, class inheritance, and the multi-error `samples/invalid/week05_semantic_errors.zara`.
+
+---
+
+## 7. Week 6: Syntax-Directed Translation (SDT)
+
+### Synthesized Attributes and Translation Rules
+`src/sdt.py` defines `SDTAttributes(place, code, labels, data_type, rule)` and `SyntaxDirectedTranslator`, which evaluates the AST bottom-up (post-order) to synthesize intermediate instructions:
+- **Expressions (`LiteralExpr`, `IdentifierExpr`, `UnaryExpr`, `BinaryExpr`, `AssignExpr`, `IndexExpr`, `MemberExpr`, `ArrayLiteral`, `NewExpr`)**: Primary nodes synthesize their `.place` directly without emitting instructions; composite expressions allocate fresh temporaries (`t0`, `t1`, ...) and synthesize `.code` by concatenating child `.code` sequences with the new instruction. Array stores (`scores[i] = ...`) and member stores (`this.mark = ...`) evaluate index/object subexpressions without emitting spurious reads.
+- **Control Flow & Loops (`IfStmt`, `WhileStmt`, `DoWhileStmt`, `ForStmt`)**: Control constructs synthesize fresh labels (`L0`, `L1`, ...) mapped by role (`begin`, `cond`, `false`, `next`) and emit conditional/unconditional jumps (`ifFalse ... goto`, `if ... goto`, `goto`) around translated child blocks.
+- **Subprograms & Calls (`FunctionDecl`, `MethodDecl`, `ReturnStmt`, `CallExpr`)**: Subprograms emit entry/exit labels (`func_<name>:`, `end_func_<name>:`) and `receive` parameter bindings; `Void` functions automatically ensure a trailing `return`. Call sites evaluate all arguments first, emit `param` directives, and generate `call` / `call_method` instructions (omitting temp assignment when the callee returns `Void`).
+
+### Trace Mode and Week 6 Testing
+Every AST reduction appends a `TraceStep` recording the step number, source location, production rule, synthesized `.place`/`.labels`, semantic action, and newly emitted instructions. `src/week06_demo.py` exposes the `week6` CLI command (with `--trace` and `--code-only`), exercised against `samples/valid/week06_sdt.zara` and verified by `tests/test_sdt.py`.
