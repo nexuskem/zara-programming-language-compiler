@@ -1,0 +1,40 @@
+// Week 4 sample Zara program: bottom-up shift-reduce parsing of expressions and control flow
+
+Integer limit = 4;
+Float threshold = 60.0;
+Array<Integer> marks[4];
+Stack<Integer> traceStack;
+
+function evaluateBatch(Integer base, Float factor): Float {
+    Float adjusted = (base - 2) * factor / 2.0;
+    return adjusted;
+}
+
+function main(): Integer {
+    Integer step = limit;
+    Integer result = 0;
+
+    // Right-associative assignment + operator precedence (*, / before - before > before ==)
+    Integer x;
+    Integer y;
+    x = y = 20 - 3 * 4;
+
+    // Dangling-else ambiguity test: 'else' must bind to the nearest inner 'if'
+    if (x > 5)
+        if (y == 8)
+            result = 100;
+        else
+            result = 50;
+
+    for (Integer i = 3; i > 0; i = i - 1) {
+        marks[i] = i * 10 - 1;
+        traceStack.push(marks[i]);
+    }
+
+    do {
+        step = step - 1;
+    } while (step > 0);
+
+    Float finalScore = evaluateBatch(marks[1], 1.5);
+    return 0;
+}

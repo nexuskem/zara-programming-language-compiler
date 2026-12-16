@@ -32,3 +32,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week03_parser.zara`, `samples/invalid/week03_syntax_errors.zara`, `tests/test_parser.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-03.md`, `README.md`
 - Member commits / PR notes: Prepared locally on `week03/syntax-analysis-top-down` (not pushed).
+
+### Week 4 - Syntax Analysis: Bottom-Up Parsing (`week04/bottom-up`)
+- Code: `src/bottom_up_parser.py`, `src/week04_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week04_bottom_up.zara`, `samples/invalid/week04_bottom_up_errors.zara`, `tests/test_bottom_up_parser.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-04.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Shift-reduce LR parser, trace formatter, conflict resolution, and Week 1–4 AST/symbol-table parity verified.
