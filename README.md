@@ -1,4 +1,3 @@
-# Zara Programming Language Compiler - Week 4: Syntax Analysis (Bottom-Up)
 # Zara Programming Language Compiler
 
 Course project for **CCS 3207 Compiler Construction** (Year 3.2).
@@ -40,9 +39,6 @@ python3 -m src.main week2 samples/valid/week02_lexer.zara
 python3 -m src.main week3 samples/valid/week03_parser.zara
 ```
 
-## Week 4 work
-
-See [docs/weekly-updates/week-04.md](docs/weekly-updates/week-04.md) for the weekly implementation report.
 ## Project Layout
 - `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `week01_demo.py`, `week02_demo.py`, `week03_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs

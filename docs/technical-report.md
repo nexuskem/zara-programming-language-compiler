@@ -1,62 +1,63 @@
-# Technical Report - Bottom-Up Syntax Analysis
+# Zara Programming Language Compiler - Technical Report
 
-## 1. Approach
-A bottom-up parser builds the parse tree from the leaves upward: it **shifts** tokens onto a stack and
-**reduces** the top of the stack to a nonterminal whenever it matches the right-hand side of a production
-(the reverse of a rightmost derivation). We implemented an **SLR(1)** parser:
+This report tracks the design and implementation of each compiler phase across Weeks 1 to 11.
 
-1. Compute FIRST / FOLLOW sets (`lr_table.py`).
-2. Build the canonical collection of **LR(0) item sets** (closure + goto) - **66 states** for Zara.
-3. Fill the ACTION/GOTO tables: shift on terminals after the dot, reduce on `FOLLOW(A)` for completed items,
-   accept on `$` for `Program' -> Program •`.
-4. Run the table-driven shift-reduce driver (`parser.py`), which records each step (`--trace`).
+---
 
-## 2. Demonstration: `let r = 1 + 2 * 3;`
-`python src/main.py FILE --trace` shows 19 steps. The key decision is at step 10, stack
-`... Expr + Expr`, lookahead `*`: the parser **shifts** (because `*` binds tighter than `+`), so `2 * 3` is
-reduced first (step 13) and `+` last (step 14) - giving `1 + (2 * 3)`.
+## 1. Architecture Overview
 
-## 3. Parsing conflicts
-The grammar is intentionally ambiguous. Without any rules the table builder reports
-**196 shift/reduce conflicts and 0 reduce/reduce conflicts** (`--raw-conflicts`).
-They come from two sources:
+The compiler is structured as Python modules under `src/`:
+- Language spec: [docs/zara-spec.md](./zara-spec.md)
+- Symbol table (`src/symbol_table.py`): scoped symbol storage used across front-end and semantic passes
+- Lexer (`src/lexer.py`): regex-based scanner converting `.zara` source text into positioned tokens
+- Top-down parser (`src/parser.py`): recursive descent parser converting tokens into an AST and populating scopes in `SymbolTable`
+- Upcoming phases: bottom-up parser (Week 4), semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
-| Source | Example state item set | Why it conflicts |
-|---|---|---|
-| Binary operators | `Expr -> Expr + Expr •` and `Expr -> Expr • * Expr` | After `a + b` with lookahead `*`: reduce `+` or shift `*`? |
-| Dangling else | `Stmt -> if ( Expr ) Stmt •` and `Stmt -> if ( Expr ) Stmt • else Stmt` | With lookahead `else`: reduce the inner `if` or shift `else`? |
+---
 
-## 4. How ambiguities are resolved
-The same rules as yacc/bison, implemented in `LRTable._place`:
+## 2. Week 1: Symbol Table
 
-* **Shift/reduce:** compare the precedence of the rule (its `%prec`, else its last terminal) with the
-  lookahead token.
-  * rule > token -> **reduce**; rule < token -> **shift**
-  * equal: `left` -> reduce, `right` -> shift, `nonassoc` -> **syntax error**
-  * no precedence on either side -> **shift** (default)
-* **Reduce/reduce:** choose the production that appears first in the grammar (none occur in Zara).
+### Data Model
+Each declared identifier is stored as a `SymbolEntry` with:
+- `name`, `kind` (`variable`, `parameter`, `function`, `method`, `class`)
+- `data_type` (`Integer`, `Float`, `String`, `Array`, `Stack`, `Void`)
+- `element_type` (for `Array<T>` and `Stack<T>`) and `size` (for `Array`)
+- `parameters` and `return_type` for functions and methods
+- `scope`, `scope_level`, `value`, `initialized`, `line`/`column`, and `metadata`
 
-Result with the precedence table (`--conflicts`): of the 196 conflicts, **108 -> reduce, 68 -> shift,
-20 -> error** (e.g. `1 < 2 < 3`, `a == b != c`). No conflict is left unresolved, and the final tables are
-deterministic.
+### Scope Handling and Operations
+`SymbolTable` keeps a stack of active scopes starting at `global` (level `0`), plus a list of all created scopes so exited function/block tables can still be inspected after a run:
+- `add` (`insert`): validates the type via `parse_type_spec`, checks for duplicates in the same scope (`DuplicateSymbolError`), and stores the entry.
+- `update`: locates the nearest visible symbol (or a specific named scope) and updates fields like `value`, `initialized`, `size`, or `metadata`.
+- `search` / `get`: walks active scopes from innermost to global, with optional `current_scope_only=True` or `scope=...`.
+- `retrieve`: returns the `SymbolEntry` or raises `SymbolNotFoundError`.
 
-| Ambiguity | Resolution | Effect |
-|---|---|---|
-| `a + b * c` | `*` > `+` -> shift | `a + (b * c)` |
-| `a - b - c` | `-` left-assoc -> reduce | `(a - b) - c` |
-| `-a * b` | `UMINUS` > `*` -> reduce | `(-a) * b` |
-| `a < b < c` | `<` nonassoc | syntax error |
-| `if (a) if (b) x; else y;` | `else` > `IFX` -> shift | `else` belongs to the inner `if` |
+### Week 1 Testing
+`samples/valid/week01_symbols.zara` declares global variables for all five types along with four functions (`computeScaledScore`, `recordSubmission`, `evaluateCohort`, `main`), demonstrating subprogram parameters, variable shadowing, nested `if`/`else` scopes, and updates. Both unit tests and sample verification tests live in `tests/test_symbol_table.py`.
 
-## 5. Error reporting
-When the ACTION entry is empty (or an `err` entry from a nonassoc conflict), the driver raises `ParseError`
-with the line/column, the offending token and the list of terminals that **were** acceptable in that state,
-e.g. `unexpected 'print'; expected one of: !=, %, &&, ), *, +, -, /, ;, ...`.
+---
 
-## 6. Top-down vs bottom-up (this project)
-| | Top-down (Week 3) | Bottom-up (Week 4) |
-|---|---|---|
-| Grammar | must be unambiguous, non-left-recursive | may be left-recursive and use precedence declarations |
-| Derivation | leftmost | reverse rightmost |
-| Operator precedence | encoded as grammar levels | encoded in the table builder |
-| Dangling else | restructured/hand-coded | shift preference via precedence |
+## 3. Week 2: Lexical Analysis
+
+### Token Model and Pattern Ordering
+`src/lexer.py` defines `TokenType`, `Token(type, lexeme, line, column, literal)`, and `Lexer`, driven by a single compiled regular-expression table (`_TOKEN_SPEC`). Patterns are ordered longest-match-first so lexical ambiguities resolve cleanly:
+- Single-line (`// ...`) and multi-line (`/* ... */`) comments are consumed before `/` (division).
+- `==` is matched before `=`.
+- Malformed numbers (`12.`, `.5`, `12.3.4`, `42abc`) are matched and flagged before `FLOAT_LITERAL` and `INT_LITERAL`, and floats are matched before integers.
+- Full identifier words (`[A-Za-z_][A-Za-z0-9_]*`) are matched before checking the `KEYWORDS` map so identifiers like `ifCount` are not split at keyword prefixes.
+
+### Error Detection and Week 2 Testing
+When scanning fails on unexpected characters, malformed numbers, unclosed string literals, or unclosed block comments, `Lexer` records a `LexicalError` with exact 1-based line and column coordinates and continues scanning the rest of the file. Calling `tokenize()` raises `LexerError` if any errors were collected, while `tokenize(raise_on_error=False)` returns the token stream alongside `lexer.errors` for reporting. Unit and sample integration tests live in `tests/test_lexer.py` against `samples/valid/week02_lexer.zara` and `samples/invalid/`.
+
+---
+
+## 4. Week 3: Syntax Analysis – Top-Down Parsing
+
+### Grammar Transformation and AST Model
+`src/parser.py` implements an LL recursive descent parser (`Parser`) over the `Token` stream produced by `src/lexer.py`. Left recursion is eliminated across binary and postfix productions by factoring each precedence level into iterative `while` loops:
+- `assignment` (`=`, right-associative) -> `equality` (`==`) -> `relational` (`>`) -> `additive` (`-`) -> `multiplicative` (`*`, `/`) -> `unary` (`-`) -> `postfix` (`()`, `[]`, `.`) -> `primary`.
+- Statements cover blocks (`{ ... }`), declarations (`Integer`, `Float`, `String`, `Array<T>`, `Stack<T>`, class types), `if-else` (resolving dangling `else` to the nearest `if`), `for`, `do-while`, `while`, `return`, and expression statements.
+- Top-level declarations cover functions, classes (`extends`), and methods, producing typed frozen `@dataclass` AST nodes (`Program`, `VarDecl`, `FunctionDecl`, `ClassDecl`, `MethodDecl`, `IfStmt`, `ForStmt`, `DoWhileStmt`, `BinaryExpr`, `AssignExpr`, `CallExpr`, `IndexExpr`, `MemberExpr`, etc.).
+
+### Symbol Table Integration, Recovery, and Testing
+When passed an optional `SymbolTable`, `Parser` opens and closes scopes for classes, functions, methods, blocks, and `for` headers while recording declared symbols and parameters. On syntax errors, `Parser` records `SyntaxErrorItem` entries with line/column coordinates and recovers via panic-mode synchronization to `;`, `}`, or statement/declaration starters so multiple errors are collected in one pass when `raise_on_error=False`. Tests live in `tests/test_parser.py` alongside `samples/valid/week03_parser.zara` and `samples/invalid/week03_syntax_errors.zara`.
