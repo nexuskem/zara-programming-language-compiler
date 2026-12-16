@@ -1,0 +1,58 @@
+// Week 5 invalid Zara program: intentional semantic errors for analyzer recovery tests.
+// The file is syntactically valid so the parser reaches the semantic phase.
+
+Integer count = 1;
+Integer count = 2;
+
+Float ratio = count;
+
+Array<Integer> numbers = [1, 2.5, 3];
+Stack<String> names;
+Array<Integer> wrongSize[1.5];
+
+function compute(Integer a, String b): Float {
+    Integer a = 5;
+    missing = a;
+    Float bad = a;
+    String text = a;
+    names.push(a);
+    Integer peeked = numbers.pop();
+    return b;
+}
+
+function noReturn(): Integer {
+    Integer value = 1;
+}
+
+function tooMany(): Void {
+    return 1;
+}
+
+class Base {
+    Integer id;
+}
+
+class Broken extends Missing {
+    Integer id;
+    Integer id;
+
+    method test(Integer x): Integer {
+        this.unknown = x;
+        return x;
+    }
+}
+
+function main(): Integer {
+    Broken b = new Broken();
+    b.test();
+    b.test("text");
+
+    if (count) {
+        count = 1;
+    }
+
+    Array<Integer> local = [1, 2];
+    local[count] = 5;
+
+    return "done";
+}

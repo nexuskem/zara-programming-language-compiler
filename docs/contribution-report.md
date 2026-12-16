@@ -38,3 +38,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week04_bottom_up.zara`, `samples/invalid/week04_bottom_up_errors.zara`, `tests/test_bottom_up_parser.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-04.md`, `docs/architecture.svg`, `README.md`
 - Member commits / PR notes: Shift-reduce LR parser, trace formatter, conflict resolution, and Week 1–4 AST/symbol-table parity verified.
+
+### Week 5 - Semantic Analysis (`week05/semantic-analysis`)
+- Code: `src/semantic_analyzer.py`, `src/week05_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week05_semantics.zara`, `samples/invalid/week05_semantic_errors.zara`, `tests/test_semantic_analyzer.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-05.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Scoped type checker with declaration, expression, subprogram, class, array, and stack validation, multi-error recovery, and the `week5` CLI/demo.

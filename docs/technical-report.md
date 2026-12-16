@@ -8,11 +8,12 @@ This report tracks the design and implementation of each compiler phase across W
 
 The compiler is structured as Python modules under `src/`:
 - Language spec: [docs/zara-spec.md](./zara-spec.md)
-- Symbol table (`src/symbol_table.py`): scoped symbol storage used across front-end and semantic passes
+- Symbol table (`src/symbol_table.py`): scoped symbol storage used by the Week 1 demo and the front-end parsers
 - Lexer (`src/lexer.py`): regex-based scanner converting `.zara` source text into positioned tokens
 - Top-down parser (`src/parser.py`): recursive descent parser converting tokens into an AST and populating scopes in `SymbolTable`
 - Bottom-up parser (`src/bottom_up_parser.py`): shift-reduce (LR) parser producing matching AST nodes, `SymbolTable` entries, and step-by-step parse traces
-- Upcoming phases: semantic analyzer (Week 5), SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Semantic analyzer (`src/semantic_analyzer.py`): scoped type checker validating declarations, expressions, subprograms, classes, arrays, and stacks
+- Upcoming phases: SDT and TAC (Weeks 6-7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -79,3 +80,22 @@ Shift/reduce and context conflicts are resolved explicitly in `_should_reduce` a
 
 ### Error Recovery and Week 4 Testing
 On invalid shifts or unexpected `EOF`, `ShiftReduceParser` logs `SyntaxErrorItem` coordinates and synchronizes via panic-mode stack unwinding and token skipping to `;` or statement/declaration starters. Unit and AST/symbol-table equivalence tests live in `tests/test_bottom_up_parser.py` against `samples/valid/week04_bottom_up.zara`, `samples/invalid/week04_bottom_up_errors.zara`, and all Week 1–3 samples.
+
+---
+
+## 6. Week 5: Semantic Analysis
+
+### Type Model and Scoped Environment
+`src/semantic_analyzer.py` walks the AST produced by either parser and builds a lexically scoped type environment. `SemanticType` represents built-in, class, and container types (`Integer`, `Float`, `String`, `Void`, `Boolean` for comparison results, `Array<T>`, `Stack<T>`, and user classes), while `SemanticSymbol` records each declaration's kind, type, scope, depth, parameters, and return type.
+- Scopes are opened for the global level, each class, each function or method, each block, and each `for` header. Lookups walk outward and fall back to inherited class members.
+- Declaration collection happens in two passes so classes, functions, and globals can be referenced before they appear in source order.
+
+### Type Checking and Program Validation
+- **Declarations:** duplicate symbols in the same scope, unknown types, `Void` variables, `Void` container elements, and duplicate parameters are rejected, while shadowing an outer scope is allowed.
+- **Expressions:** literals, identifiers, `this`/`super`, unary minus, binary arithmetic (`-`, `*`, `/` with `Integer`→`Float` promotion), comparisons (`==`, `>` producing `Boolean`), assignment, calls, indexing, member access, `new`, and array literals are all typed.
+- **Subprograms and methods:** argument counts and argument types are checked against each signature, return statements must match the declared return type, `Void` functions cannot return values, non-`Void` functions must return on all paths, and functions/methods cannot be used as values.
+- **Classes:** superclasses must exist, inheritance cycles are rejected, `this` and `super` are only valid inside class context, and member access is resolved across the inheritance chain with subclass-to-superclass assignment allowed.
+- **Arrays and stacks:** array sizes must be `Integer`, indices must be `Integer`, array literals must have a consistent element type, indexing yields the element type, and stack `push`/`pop`/`peek`/`isEmpty` enforce the declared element type.
+
+### Error Recovery and Week 5 Testing
+Every check records a `SemanticErrorItem` with line/column coordinates and the offending source line instead of stopping at the first problem, so one pass reports multiple errors. `analyze_source()` and `SemanticAnalyzer.analyze()` raise `SemanticError` unless `raise_on_error=False`. Tests in `tests/test_semantic_analyzer.py` cover valid Week 1–5 samples, the `week5` CLI/demo, duplicate and undeclared symbols, type mismatches, argument and return validation, array/stack consistency, class inheritance, and the multi-error `samples/invalid/week05_semantic_errors.zara`.
