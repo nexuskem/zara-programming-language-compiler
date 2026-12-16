@@ -1,0 +1,4 @@
+// precedence + associativity: parsed as ((1 + (2 * 3)) - (4 / 2))
+let x = 1 + 2 * 3 - 4 / 2;
+let y = -(x + 1) * 2;
+print x % 3 + y;

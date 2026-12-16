@@ -1,0 +1,2 @@
+// comparison operators are non-associative: a < b < c is rejected
+let ok = 1 < 2 < 3;
