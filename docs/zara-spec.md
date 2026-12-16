@@ -141,7 +141,20 @@ StudentRecord rec = new StudentRecord();
 
 ---
 
-## 6. Target Assembly Notes (Week 10)
+## 6. Semantic Rules (Week 5)
+
+The semantic analyzer enforces the following rules after parsing:
+
+- **Scopes:** declarations are visible in their scope and nested scopes; shadowing an outer declaration is allowed, but redeclaring a name in the same scope is an error.
+- **Types:** variables and fields may use `Integer`, `Float`, `String`, `Array<T>`, `Stack<T>`, or a declared class; `Void` is only valid as a subprogram return type. `Integer` values may be assigned to `Float` targets.
+- **Expressions:** arithmetic (`-`, `*`, `/`) requires numeric operands and yields `Float` when either side is `Float`; `>` requires numeric operands; `==` compares numeric, `String`, `Boolean`, or related class values. Both produce a boolean condition value.
+- **Subprograms:** argument counts and types must match the declaration, return statements must match the declared return type, `Void` functions cannot return values, and non-`Void` functions must return on all paths.
+- **Classes:** superclasses must exist and inheritance must be acyclic; `this` and `super` are only valid in class context; member access resolves through the inheritance chain; a subclass instance is assignable to a superclass variable.
+- **Arrays and stacks:** array sizes and indices must be `Integer`; array literals must have a consistent element type; indexing yields the element type; `push`, `pop`, `peek`, and `isEmpty` enforce the declared stack element type.
+
+---
+
+## 7. Target Assembly Notes (Week 10)
 
 In Week 10, Three-Address Code will lower to `ZaraASM`, a simple register-based assembly format with:
 - Virtual registers (`R0`, `R1`, ...) plus frame/stack pointers (`FP`, `SP`)

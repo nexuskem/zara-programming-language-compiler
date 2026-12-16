@@ -1,0 +1,71 @@
+// Week 5 sample Zara program: semantic analysis over types, scopes, subprograms,
+// arrays, stacks, and simple inheritance.
+
+Integer cohortSize = 3;
+Float passMark = 60.0;
+String course = "CCS3207";
+Array<Integer> scores[4];
+Array<String> members = ["Ada", "Linus", "Grace"];
+Stack<Integer> audit;
+
+function scale(Integer raw, Float weight): Float {
+    Float result = raw * weight;
+    return result;
+}
+
+function classify(Float score): String {
+    String grade = "FAIL";
+    if (score > passMark) {
+        grade = "PASS";
+    } else {
+        grade = "FAIL";
+    }
+    return grade;
+}
+
+class Entity {
+    String id;
+
+    method getId(): String {
+        return this.id;
+    }
+}
+
+class Student extends Entity {
+    Integer mark;
+    Stack<Integer> history;
+
+    method record(Integer value): Void {
+        this.mark = value;
+        history.push(value);
+    }
+
+    method average(Integer total): Float {
+        Float scaled = scale(total, 1.5);
+        return scaled;
+    }
+}
+
+function main(): Integer {
+    Student student = new Student();
+    student.record(88);
+
+    Integer top = student.history.peek();
+    Float adjusted = scale(top, 0.5);
+    String label = classify(adjusted);
+
+    scores[0] = top;
+    audit.push(scores[0]);
+
+    for (Integer i = 2; i > 0; i = i - 1) {
+        Integer next = scores[i - 1];
+        audit.push(next);
+    }
+
+    if (cohortSize > 0) {
+        Integer local = 1;
+        cohortSize = cohortSize - local;
+    }
+
+    return 0;
+}
