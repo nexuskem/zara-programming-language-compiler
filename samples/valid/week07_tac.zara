@@ -1,0 +1,88 @@
+// Week 7 sample Zara program: Three-Address Code (TAC) generation
+// Covers arithmetic, control flow (if-else, for, while, do-while),
+// arrays, stacks, functions, classes, and method calls.
+
+Integer passThreshold = 60;
+Float bonusWeight = 1.25;
+Array<Integer> labScores[4];
+Stack<Integer> reviewStack;
+
+function scaleScore(Integer raw, Float weight): Float {
+    Float adjusted = (raw - 4) * weight / 2.0;
+    return adjusted;
+}
+
+function recordMarker(String tag): Void {
+    String activeTag = tag;
+}
+
+class Assessment {
+    Integer baseMark;
+
+    method initBase(Integer initial): Void {
+        this.baseMark = initial;
+    }
+
+    method getBase(): Integer {
+        return this.baseMark;
+    }
+}
+
+class LabAssessment extends Assessment {
+    Integer bonus;
+
+    method configure(Integer initial, Integer extra): Void {
+        this.initBase(initial);
+        this.bonus = extra;
+    }
+
+    method totalScore(Integer penalty): Integer {
+        Integer combined = this.getBase() - -this.bonus - penalty;
+        return combined;
+    }
+}
+
+function main(): Integer {
+    recordMarker("WEEK7_TAC");
+
+    LabAssessment assessment = new LabAssessment();
+    assessment.configure(50, 15);
+    Integer finalMark = assessment.totalScore(5);
+
+    for (Integer i = 3; i > 0; i = i - 1) {
+        labScores[i] = i * 20 - 5;
+        reviewStack.push(labScores[i]);
+    }
+    labScores[0] = finalMark;
+
+    Integer sum = 0;
+    Integer idx = 3;
+    while (idx > 0) {
+        sum = sum - -labScores[idx];
+        idx = idx - 1;
+    }
+
+    Integer retries = 2;
+    do {
+        retries = retries - 1;
+    } while (retries > 0);
+
+    Float scaled = scaleScore(labScores[0], bonusWeight);
+    if (scaled > passThreshold) {
+        Integer topBuffered = reviewStack.peek();
+        sum = sum - -topBuffered;
+    } else {
+        sum = sum - 10;
+    }
+
+    if (reviewStack.isEmpty()) {
+        sum = 0;
+    } else {
+        Integer popped = reviewStack.pop();
+        if (popped == 55) {
+            sum = sum - -5;
+        }
+    }
+
+    return sum;
+}

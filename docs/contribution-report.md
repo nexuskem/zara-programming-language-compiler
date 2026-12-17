@@ -50,3 +50,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week06_sdt.zara`, `tests/test_sdt.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-06.md`, `docs/architecture.svg`, `README.md`
 - Member commits / PR notes: Implemented on `week06/syntax-directed-translation`.
+
+### Week 7 - Intermediate Representation: Three-Address Code (`week07/intermediate-representation`)
+- Code: `src/tac_ir.py`, `src/tac_verifier.py`, `src/tac.py`, `src/week07_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week07_tac.zara`, `tests/test_tac.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-07.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Quadruple-based TAC generator, explicit array/stack/method lowering, jump-target and call-arity verification, quadruple table formatter, and `week7` CLI/demo.
