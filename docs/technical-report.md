@@ -14,7 +14,8 @@ The compiler is structured as Python modules under `src/`:
 - Bottom-up parser (`src/bottom_up_parser.py`): shift-reduce (LR) parser producing matching AST nodes, `SymbolTable` entries, and step-by-step parse traces
 - Semantic analyzer (`src/semantic_analyzer.py`): scoped type checker validating declarations, expressions, subprograms, classes, arrays, and stacks
 - Syntax-directed translator (`src/sdt.py`): post-order attribute evaluator computing synthesized `.place`, `.code`, and control-flow labels
-- Upcoming phases: TAC lowering (Week 7), optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- TAC intermediate representation (`src/tac_ir.py`, `src/tac_verifier.py`, `src/tac.py`): quadruple-based Three-Address Code models, generator, and jump-target verifier
+- Upcoming phases: optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -113,3 +114,16 @@ Every check records a `SemanticErrorItem` with line/column coordinates and the o
 
 ### Trace Mode and Week 6 Testing
 Every AST reduction appends a `TraceStep` recording the step number, source location, production rule, synthesized `.place`/`.labels`, semantic action, and newly emitted instructions. `src/week06_demo.py` exposes the `week6` CLI command (with `--trace` and `--code-only`), exercised against `samples/valid/week06_sdt.zara` and verified by `tests/test_sdt.py`.
+
+---
+
+## 8. Week 7: Intermediate Representation (Three-Address Code)
+
+### Quadruple Model and Lowering Rules
+`src/tac_ir.py` defines `TACOp`, `TACInstruction(op, arg1, arg2, result, data_type, line, column)`, `TACSubprogram`, `TACProgram`, and formatters; `src/tac.py` implements `TACGenerator`, lowering Zara ASTs (alongside symbol table and semantic analysis type information) into linear, typed Three-Address Code:
+- **Arithmetic, Unary, and Comparisons:** Binary (`*`, `/`, `-`, `>`, `==`) and unary (`uminus`) expressions allocate fresh temporaries (`t0`, `t1`, ...) with inferred result types (`Integer`, `Float`, `Boolean`); chained assignments evaluate right-to-left and shadowed inner-block locals within a subprogram are disambiguated (`name$1`).
+- **Control Flow:** `if-else`, `while`, `do-while`, and `for` statements lower to `label`, `ifFalse`, `if`, and `goto` instructions using sequential labels (`L0`, `L1`, ...).
+- **Subprograms, Classes, and Containers:** Functions and methods emit `func_begin`/`func_end` boundaries with `receive` bindings and ensure trailing `return` on `Void` bodies. Calls emit `param` directives before `call` / `call_method` (including implicit `this.` method calls inside classes). Arrays lower to `alloc_array`, `arr_load`, and `arr_store`; `Stack<T>` declarations and operations lower explicitly to `alloc_stack`, `stack_push`, `stack_pop`, `stack_peek`, and `stack_empty`; object allocations and field accesses lower to `new`, `member_load`, and `member_store`.
+
+### TAC Verification and Week 7 Testing
+`verify_tac()` in `src/tac_verifier.py` validates the generated TAC stream by checking label uniqueness, verifying that every `goto`/`ifFalse`/`if` resolves to a defined label within the same subprogram scope, enforcing operand discipline, and matching `param` counts against `call`/`call_method`/`new` arities. `src/week07_demo.py` provides the `week7` CLI command (with `--quads` and `--tac-only`), exercised on `samples/valid/week07_tac.zara` and tested in `tests/test_tac.py` alongside all valid and invalid sample programs.
