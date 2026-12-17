@@ -12,6 +12,7 @@ from src.week03_demo import run_demo as run_week3_demo
 from src.week04_demo import run_demo as run_week4_demo
 from src.week05_demo import run_demo as run_week5_demo
 from src.week06_demo import run_demo as run_week6_demo
+from src.week07_demo import run_demo as run_week7_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -81,6 +82,26 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_false",
         help="Print only the final intermediate instructions",
     )
+    week7_parser = subparsers.add_parser("week7", help="Run Week 7 Three-Address Code (TAC) demo")
+    week7_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week07_tac.zara",
+        help="Path to a .zara source file",
+    )
+    week7_parser.add_argument(
+        "--quads",
+        action="store_true",
+        default=False,
+        help="Also print the indexed quadruple table",
+    )
+    week7_parser.add_argument(
+        "--tac-only",
+        dest="show_verification",
+        action="store_false",
+        default=True,
+        help="Print only the TAC listing and summary",
+    )
     return parser
 
 
@@ -99,6 +120,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         return run_week5_demo(Path(args.source))
     if args.command == "week6":
         return run_week6_demo(Path(args.source), show_trace=args.show_trace)
+    if args.command == "week7":
+        return run_week7_demo(
+            Path(args.source),
+            show_quads=args.quads,
+            show_verification=args.show_verification,
+        )
     return 1
 
 
