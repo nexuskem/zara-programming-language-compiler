@@ -56,3 +56,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week07_tac.zara`, `tests/test_tac.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-07.md`, `docs/architecture.svg`, `README.md`
 - Member commits / PR notes: Quadruple-based TAC generator, explicit array/stack/method lowering, jump-target and call-arity verification, quadruple table formatter, and `week7` CLI/demo.
+
+### Week 8 - Code Optimization (`week08/code-optimization`)
+- Code: `src/cfg.py`, `src/optimizer.py`, `src/week08_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week08_optimization.zara`, `tests/test_optimizer.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-08.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Basic-block CFG and natural loop detection, constant folding with intra-block propagation, liveness-based dead code and unreachable block elimination, loop-invariant code motion with preheader creation, unified before/after TAC diff, and `week8` CLI/demo.

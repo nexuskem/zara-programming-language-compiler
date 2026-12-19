@@ -13,6 +13,7 @@ from src.week04_demo import run_demo as run_week4_demo
 from src.week05_demo import run_demo as run_week5_demo
 from src.week06_demo import run_demo as run_week6_demo
 from src.week07_demo import run_demo as run_week7_demo
+from src.week08_demo import run_demo as run_week8_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -102,6 +103,39 @@ def build_parser() -> argparse.ArgumentParser:
         default=True,
         help="Print only the TAC listing and summary",
     )
+    week8_parser = subparsers.add_parser("week8", help="Run Week 8 TAC code optimization demo")
+    week8_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week08_optimization.zara",
+        help="Path to a .zara source file",
+    )
+    week8_parser.add_argument(
+        "--blocks",
+        action="store_true",
+        default=False,
+        help="Print basic blocks and detected natural loops before optimization",
+    )
+    week8_parser.add_argument(
+        "--no-diff",
+        dest="show_diff",
+        action="store_false",
+        default=True,
+        help="Omit the unified before/after TAC diff",
+    )
+    week8_parser.add_argument(
+        "--no-changes",
+        dest="show_changes",
+        action="store_false",
+        default=True,
+        help="Omit the itemized optimization change log",
+    )
+    week8_parser.add_argument(
+        "--opt-only",
+        action="store_true",
+        default=False,
+        help="Print only the optimized TAC listing and summary",
+    )
     return parser
 
 
@@ -125,6 +159,22 @@ def main(argv: Optional[list[str]] = None) -> int:
             Path(args.source),
             show_quads=args.quads,
             show_verification=args.show_verification,
+        )
+    if args.command == "week8":
+        if args.opt_only:
+            return run_week8_demo(
+                Path(args.source),
+                show_blocks=False,
+                show_changes=False,
+                show_diff=False,
+                show_verification=False,
+            )
+        return run_week8_demo(
+            Path(args.source),
+            show_blocks=args.blocks,
+            show_changes=args.show_changes,
+            show_diff=args.show_diff,
+            show_verification=True,
         )
     return 1
 

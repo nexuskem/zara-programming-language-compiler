@@ -15,7 +15,8 @@ The compiler is structured as Python modules under `src/`:
 - Semantic analyzer (`src/semantic_analyzer.py`): scoped type checker validating declarations, expressions, subprograms, classes, arrays, and stacks
 - Syntax-directed translator (`src/sdt.py`): post-order attribute evaluator computing synthesized `.place`, `.code`, and control-flow labels
 - TAC intermediate representation (`src/tac_ir.py`, `src/tac_verifier.py`, `src/tac.py`): quadruple-based Three-Address Code models, generator, and jump-target verifier
-- Upcoming phases: optimizer (Week 8), OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
+- Basic blocks and code optimizer (`src/cfg.py`, `src/optimizer.py`): CFG construction, natural loop detection, constant folding, dead code elimination, LICM, and unified before/after diffs
+- Upcoming phases: OOP extensions (Week 9), target assembly codegen (Week 10), and error recovery (Week 11)
 
 ---
 
@@ -127,3 +128,19 @@ Every AST reduction appends a `TraceStep` recording the step number, source loca
 
 ### TAC Verification and Week 7 Testing
 `verify_tac()` in `src/tac_verifier.py` validates the generated TAC stream by checking label uniqueness, verifying that every `goto`/`ifFalse`/`if` resolves to a defined label within the same subprogram scope, enforcing operand discipline, and matching `param` counts against `call`/`call_method`/`new` arities. `src/week07_demo.py` provides the `week7` CLI command (with `--quads` and `--tac-only`), exercised on `samples/valid/week07_tac.zara` and tested in `tests/test_tac.py` alongside all valid and invalid sample programs.
+
+---
+
+## 9. Week 8: Code Optimization
+
+### Basic Blocks, CFG, and Natural Loops
+`src/cfg.py` partitions the Week 7 TAC stream into maximal straight-line `BasicBlock` nodes per scope (`global`, `class:<Name>`, or subprogram `func_*`/`method_*`) using standard leader identification (scope starts, label definitions/jump targets, and instructions following jumps, `return`, `func_end`, or `class_end`). It links fallthrough and branch edges, computes per-scope dominator sets via iterative dataflow, identifies back edges (`latch -> header` where `header` dominates `latch`), and extracts `NaturalLoop` bodies ordered innermost-first.
+
+### Optimization Passes and Fixed-Point Driver
+`optimize_tac()` in `src/optimizer.py` runs three passes to a fixed point (up to 10 iterations) and re-verifies the result with `verify_tac()`:
+- **Constant Folding (`_run_constant_folding`):** Evaluates compile-time `*`, `/`, `-`, unary `-`, `>`, and `==` operations (including string equality and C/Java-style truncating integer division while preserving division by zero). Intra-block constant propagation enables chained expression folding and constant branch simplification (`ifFalse`/`if` folded to `goto` or removed), while invalidating globals across calls and resetting at block boundaries.
+- **Dead Code Elimination (`_eliminate_unreachable_code`, `_eliminate_dead_assignments`, `_remove_redundant_jumps_and_labels`):** Drops unreachable CFG blocks and instructions after `goto`/`return`, performs backward liveness analysis per subprogram to eliminate dead pure scalar assignments (preserving globals, parameters, and side-effectful container/call ops), removes unused local `declare` instructions, and cleans up fallthrough `goto`s and unreferenced auto-labels (`L0`, `L1`, ...).
+- **Loop-Invariant Code Motion (`_run_licm`):** Iteratively identifies pure scalar instructions (excluding unsafe non-constant divisions, globals, and multi-def variables) whose operands are invariant inside a natural loop and hoists them—along with matching local `declare` instructions—to a loop preheader, creating a fresh preheader label and redirecting external jumps when the header has multiple external predecessors.
+
+### Diff View and Week 8 Testing
+`OptimizedTACProgram` exposes `format_diff()` (unified before/after TAC diff via `difflib`), `format_blocks()`, `format_changes()`, `format_stats()`, and `format_verification()`. `src/week08_demo.py` wires the `week8` CLI command (`--blocks`, `--no-diff`, `--no-changes`, `--opt-only`), exercised on `samples/valid/week08_optimization.zara`. Tests in `tests/test_optimizer.py` cover CFG/loop detection, constant folding, DCE, LICM (nested loops, preheaders, unsafe divisions), runtime semantic equivalence via a TAC interpreter, all valid Week 1–8 samples, and CLI modes.
