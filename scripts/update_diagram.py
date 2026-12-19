@@ -234,7 +234,17 @@ def build_graph(
                 )
             )
         else:
-            pretty = key.replace(".", " / ").replace("_", " ").title()
+            custom_titles = {
+                "sdt": "Syntax-Directed Translator",
+                "tac": "TAC Generator",
+                "tac_ir": "TAC IR Models",
+                "tac_verifier": "TAC Verifier",
+                "cfg": "Basic Blocks & CFG",
+                "optimizer": "Code Optimizer",
+            }
+            pretty = custom_titles.get(
+                key, key.replace(".", " / ").replace("_", " ").title()
+            )
             nodes.append(
                 DiagramNode(
                     node_id=_node_id(key),

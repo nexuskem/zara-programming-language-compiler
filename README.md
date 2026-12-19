@@ -62,5 +62,16 @@ python3 -m src.main week8 samples/valid/week08_optimization.zara
 
 ## Architecture
 
+The Zara compiler follows a modular multi-phase pipeline orchestrated by `src/main.py`:
+
+1. **Lexical Analysis (`src/lexer.py`)** — Scans `.zara` source into positioned tokens while flagging lexical errors (Week 2).
+2. **Syntax Analysis (`src/parser.py`, `src/bottom_up_parser.py`)** — Builds the typed AST and populates scoped entries in **Scoped Symbol Table (`src/symbol_table.py`)** via recursive-descent (Week 3) or shift-reduce LR parsing (Week 4).
+3. **Semantic Analysis (`src/semantic_analyzer.py`)** — Performs two-pass scoped type checking, subprogram/container validation, class hierarchy verification, and multi-error recovery (Week 5).
+4. **Syntax-Directed Translation (`src/sdt.py`)** — Evaluates the AST bottom-up using synthesized attributes (`.place`, `.code`, `.labels`) to emit intermediate instructions with step-by-step trace output (Week 6).
+5. **Intermediate Representation (`src/tac_ir.py`, `src/tac.py`, `src/tac_verifier.py`)** — Lowers the typed AST into quadruple-based Three-Address Code (TAC) and verifies label uniqueness, jump targets, and call arities (Week 7).
+6. **Code Optimization (`src/cfg.py`, `src/optimizer.py`)** — Partitions TAC into basic blocks and natural loops, applies constant folding, dead code elimination, and loop-invariant code motion (LICM), and produces a verified before/after diff (Week 8).
+
+*(Auto-generated from the module import graph via `python3 scripts/update_diagram.py`)*
+
 [![Zara Compiler Architecture Diagram](./docs/architecture.svg)](https://gitdiagram.com/nexuskem/zara-programming-language-compiler).
 
