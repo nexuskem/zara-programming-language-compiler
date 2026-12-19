@@ -49,10 +49,13 @@ python3 -m src.main week6 samples/valid/week06_sdt.zara
 
 # Run the Week 7 Three-Address Code (TAC) demo
 python3 -m src.main week7 samples/valid/week07_tac.zara
+
+# Run the Week 8 TAC code optimization demo
+python3 -m src.main week8 samples/valid/week08_optimization.zara
 ```
 
 ## Project Layout
-- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `bottom_up_parser.py`, `semantic_analyzer.py`, `sdt.py`, `tac_ir.py`, `tac_verifier.py`, `tac.py`, `week01_demo.py`, `week02_demo.py`, `week03_demo.py`, `week04_demo.py`, `week05_demo.py`, `week06_demo.py`, `week07_demo.py`, `main.py`)
+- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `bottom_up_parser.py`, `semantic_analyzer.py`, `sdt.py`, `tac_ir.py`, `tac_verifier.py`, `tac.py`, `cfg.py`, `optimizer.py`, `week01_demo.py`, `week02_demo.py`, `week03_demo.py`, `week04_demo.py`, `week05_demo.py`, `week06_demo.py`, `week07_demo.py`, `week08_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs
 - `tests/` — Unit and sample integration tests
 - `docs/` — Language specification, technical report, contribution report, weekly updates, and architecture diagram (`architecture.svg`)

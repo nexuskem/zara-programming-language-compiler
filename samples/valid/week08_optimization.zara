@@ -1,0 +1,66 @@
+// Week 8 sample Zara program: Code Optimization
+// Demonstrates:
+//   1. Constant folding & intra-block constant propagation
+//   2. Dead code elimination (unused assignments, dead variables, unreachable branches)
+//   3. Loop-invariant code motion (LICM) across for/while/do-while loops
+
+Array<Integer> results[6];
+Integer globalThreshold = 100;
+
+function computeWithOptimizations(Integer base, Integer factor): Integer {
+    // 1. Constant folding: evaluates to 10 * 4 = 40, 40 - 6 = 34, 34 / 2 = 17
+    Integer folded = (10 * 4 - 6) / 2;
+    Float ratio = (9.0 - 1.5) / 2.5;
+
+    // 2. Dead code: overwritten before read and never used
+    Integer unusedScratch = base * 7 - 3;
+    Integer overwritten = 25;
+    overwritten = folded;
+
+    // 3. Constant branch folding + unreachable else-branch elimination
+    Integer bonus = 0;
+    if (20 > 12) {
+        bonus = 15;
+    } else {
+        bonus = 999;
+    }
+
+    // 4. Loop-invariant code motion in a for-loop
+    Integer acc = 0;
+    for (Integer i = 5; i > 0; i = i - 1) {
+        Integer stride = (base * factor) - 4;
+        results[i] = i * stride - overwritten;
+        acc = acc - -bonus;
+    }
+
+    // 5. Loop-invariant code motion in a while-loop
+    Integer k = 4;
+    while (k > 0) {
+        Integer offset = factor * 3 - 2;
+        acc = acc - -offset;
+        k = k - 1;
+    }
+
+    // 6. Dead code after a constant comparison inside do-while
+    Integer tries = 2;
+    do {
+        Integer scale = base - 1;
+        acc = acc - -scale;
+        tries = tries - 1;
+    } while (tries > 0);
+
+    // Preserve ratio in return computation check
+    if (ratio > 2.0) {
+        acc = acc - -1;
+    }
+
+    return acc;
+}
+
+function main(): Integer {
+    Integer score = computeWithOptimizations(8, 3);
+    if (score > globalThreshold) {
+        return score;
+    }
+    return 0;
+}

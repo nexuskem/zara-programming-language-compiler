@@ -1,209 +1,251 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1742 1216" width="1742" height="1216" role="img" aria-label="Architecture diagram of nexuskem/zara-programming-language-compiler">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1984 1216" width="1984" height="1216" role="img" aria-label="Architecture diagram of nexuskem/zara-programming-language-compiler">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e5a95d"/>
     </marker>
   </defs>
-  <rect width="1742" height="1216" rx="8" fill="#16161d"/>
+  <rect width="1984" height="1216" rx="8" fill="#16161d"/>
   <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-  <path d="M 871.0 126.0 L 871.0 210.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="686.2" y="157.0" width="369.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="871.0" y="172.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">runs week1, week2, week3, week4, week5, week6, week7</text>
-  <path d="M 558.4 570.0 L 558.4 833.5 Q 558.4 843.5 568.4 843.5 L 946.0 843.5 Q 956.0 843.5 956.0 853.5 L 956.0 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="694.8" y="832.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="757.2" y="847.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 534.4 570.0 L 534.4 750.0 Q 534.4 760.0 544.4 760.0 L 809.3 760.0 Q 819.3 760.0 819.3 770.0 L 819.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="563.4" y="749.0" width="226.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="676.8" y="764.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
-  <path d="M 510.4 570.0 L 510.4 817.0 Q 510.4 827.0 520.4 827.0 L 703.1 827.0 Q 713.1 827.0 713.1 837.0 L 713.1 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="539.2" y="816.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="611.8" y="831.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 819.3 274.0 L 819.3 285.0 Q 819.3 295.0 809.3 295.0 L 155.0 295.0 Q 145.0 295.0 145.0 305.0 L 145.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="89.4" y="313.5" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="145.0" y="328.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 836.5 274.0 L 836.5 292.0 Q 836.5 302.0 826.5 302.0 L 397.0 302.0 Q 387.0 302.0 387.0 312.0 L 387.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="331.4" y="317.0" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="387.0" y="332.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 853.8 274.0 L 853.8 299.0 Q 853.8 309.0 843.8 309.0 L 639.0 309.0 Q 629.0 309.0 629.0 319.0 L 629.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="573.4" y="320.5" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="629.0" y="335.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 871.0 274.0 L 871.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="815.4" y="305.0" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="871.0" y="320.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 888.2 274.0 L 888.2 313.0 Q 888.2 323.0 898.2 323.0 L 1103.0 323.0 Q 1113.0 323.0 1113.0 333.0 L 1113.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1057.4" y="327.5" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1113.0" y="342.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 905.5 274.0 L 905.5 320.0 Q 905.5 330.0 915.5 330.0 L 1345.0 330.0 Q 1355.0 330.0 1355.0 340.0 L 1355.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1299.4" y="331.0" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1355.0" y="346.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 922.7 274.0 L 922.7 327.0 Q 922.7 337.0 932.7 337.0 L 1587.0 337.0 Q 1597.0 337.0 1597.0 347.0 L 1597.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1541.4" y="334.5" width="111.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1597.0" y="349.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
-  <path d="M 883.0 1014.0 L 883.0 1036.5 Q 883.0 1046.5 893.0 1046.5 L 969.0 1046.5 Q 979.0 1046.5 979.0 1056.5 L 979.0 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="868.6" y="1035.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="931.0" y="1050.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 859.0 1014.0 L 859.0 1034.0 Q 859.0 1044.0 849.0 1044.0 L 749.3 1044.0 Q 739.3 1044.0 739.3 1054.0 L 739.3 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="726.6" y="1033.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="799.2" y="1048.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1037.6 570.0 L 1037.6 833.5 Q 1037.6 843.5 1027.6 843.5 L 1011.9 843.5 Q 1001.9 843.5 1001.9 853.5 L 1001.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="957.4" y="832.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1019.8" y="847.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 1013.6 570.0 L 1013.6 750.0 Q 1013.6 760.0 1003.6 760.0 L 886.7 760.0 Q 876.7 760.0 876.7 770.0 L 876.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="831.8" y="749.0" width="226.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="945.2" y="764.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
-  <path d="M 989.6 570.0 L 989.6 817.0 Q 989.6 827.0 979.6 827.0 L 788.7 827.0 Q 778.7 827.0 778.7 837.0 L 778.7 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="811.5" y="816.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="884.1" y="831.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1008.2 718.0 L 1008.2 820.0 Q 1008.2 830.0 998.2 830.0 L 875.3 830.0 Q 865.3 830.0 865.3 840.0 L 865.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="813.1" y="819.0" width="247.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="936.7" y="834.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ArrayLiteral, AssignExpr, ...</text>
-  <path d="M 984.2 718.0 L 984.2 902.0 Q 984.2 912.0 974.2 912.0 L 775.6 912.0 Q 765.6 912.0 765.6 922.0 L 765.6 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="802.3" y="901.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="874.9" y="916.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1268.6 570.0 L 1268.6 837.0 Q 1268.6 847.0 1258.6 847.0 L 1034.9 847.0 Q 1024.9 847.0 1024.9 857.0 L 1024.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1084.4" y="836.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1146.8" y="851.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 1227.3 570.0 L 1227.3 746.5 Q 1227.3 756.5 1217.3 756.5 L 909.7 756.5 Q 899.7 756.5 899.7 766.5 L 899.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="950.1" y="745.5" width="226.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1063.5" y="760.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
-  <path d="M 1289.3 570.0 L 1289.3 619.5 Q 1289.3 629.5 1279.3 629.5 L 994.2 629.5 Q 984.2 629.5 984.2 639.5 L 984.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="975.8" y="618.5" width="322.0" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1136.8" y="633.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalysisResult, SemanticAnalyzer</text>
-  <path d="M 1206.6 570.0 L 1206.6 813.5 Q 1206.6 823.5 1196.6 823.5 L 801.8 823.5 Q 791.8 823.5 791.8 833.5 L 791.8 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="926.6" y="812.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="999.2" y="827.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1247.9 570.0 L 1247.9 679.5 Q 1247.9 689.5 1237.9 689.5 L 893.0 689.5 Q 883.0 689.5 883.0 699.5 L 883.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="935.1" y="678.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1065.5" y="693.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JumpTargetRecord, TACError, ...</text>
-  <path d="M 1185.9 570.0 L 1185.9 584.5 Q 1185.9 594.5 1175.9 594.5 L 734.8 594.5 Q 724.8 594.5 724.8 604.5 L 724.8 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="665.8" y="611.2" width="118.0" height="22.0" rx="4" fill="#22222c"/>
-  <text x="724.8" y="626.2" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses verify_tac</text>
-  <path d="M 871.0 866.0 L 871.0 878.0 Q 871.0 888.0 861.0 888.0 L 852.3 888.0 Q 842.3 888.0 842.3 898.0 L 842.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="807.8" y="877.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="856.6" y="892.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Program</text>
-  <path d="M 724.8 718.0 L 724.8 746.0 Q 724.8 756.0 734.8 756.0 L 849.0 756.0 Q 859.0 756.0 859.0 766.0 L 859.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="671.7" y="745.0" width="240.4" height="22.0" rx="4" fill="#22222c"/>
-  <text x="791.9" y="760.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JUMP_OPS, LABEL_DEF_OPS, ...</text>
-  <path d="M 133.0 422.0 L 133.0 714.0 Q 133.0 724.0 143.0 724.0 L 690.0 724.0 Q 700.0 724.0 700.0 734.0 L 700.0 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="343.9" y="713.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="416.5" y="728.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 399.0 422.0 L 399.0 716.5 Q 399.0 726.5 409.0 726.5 L 934.5 726.5 Q 944.5 726.5 944.5 736.5 L 944.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="609.4" y="715.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="671.8" y="730.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 665.0 422.0 L 665.0 763.0 Q 665.0 773.0 675.0 773.0 L 957.5 773.0 Q 967.5 773.0 967.5 783.0 L 967.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="753.8" y="762.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="816.2" y="777.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 641.0 422.0 L 641.0 679.5 Q 641.0 689.5 651.0 689.5 L 820.8 689.5 Q 830.8 689.5 830.8 699.5 L 830.8 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="632.7" y="678.5" width="206.4" height="22.0" rx="4" fill="#22222c"/>
-  <text x="735.9" y="693.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_ast, ...</text>
-  <path d="M 593.0 422.0 L 593.0 739.5 Q 593.0 749.5 603.0 749.5 L 716.2 749.5 Q 726.2 749.5 726.2 759.5 L 726.2 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="587.0" y="738.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="659.6" y="753.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 823.0 422.0 L 823.0 440.0 Q 823.0 450.0 813.0 450.0 L 544.4 450.0 Q 534.4 450.0 534.4 460.0 L 534.4 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="404.0" y="465.0" width="260.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="534.4" y="480.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ShiftReduceParser, format_trace</text>
-  <path d="M 919.0 422.0 L 919.0 766.5 Q 919.0 776.5 929.0 776.5 L 980.5 776.5 Q 990.5 776.5 990.5 786.5 L 990.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="892.3" y="765.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="954.7" y="780.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 895.0 422.0 L 895.0 683.0 Q 895.0 693.0 885.0 693.0 L 863.8 693.0 Q 853.8 693.0 853.8 703.0 L 853.8 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="764.4" y="682.0" width="220.0" height="22.0" rx="4" fill="#22222c"/>
-  <text x="874.4" y="697.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses format_ast, format_errors</text>
-  <path d="M 847.0 422.0 L 847.0 743.0 Q 847.0 753.0 837.0 753.0 L 762.4 753.0 Q 752.4 753.0 752.4 763.0 L 752.4 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="727.1" y="742.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="799.7" y="757.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1125.0 422.0 L 1125.0 756.0 Q 1125.0 766.0 1115.0 766.0 L 1023.4 766.0 Q 1013.4 766.0 1013.4 776.0 L 1013.4 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1006.8" y="755.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1069.2" y="770.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 1101.0 422.0 L 1101.0 672.5 Q 1101.0 682.5 1091.0 682.5 L 898.2 682.5 Q 888.2 682.5 888.2 692.5 L 888.2 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="898.2" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="994.6" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
-  <path d="M 1149.0 422.0 L 1149.0 538.5 Q 1149.0 548.5 1139.0 548.5 L 970.2 548.5 Q 960.2 548.5 960.2 558.5 L 960.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="924.2" y="537.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1054.6" y="552.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
-  <path d="M 1366.3 422.0 L 1366.3 756.0 Q 1366.3 766.0 1356.3 766.0 L 1046.4 766.0 Q 1036.4 766.0 1036.4 776.0 L 1036.4 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1139.0" y="755.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1201.4" y="770.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 1343.7 422.0 L 1343.7 672.5 Q 1343.7 682.5 1333.7 682.5 L 921.2 682.5 Q 911.2 682.5 911.2 692.5 L 911.2 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1031.0" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1127.4" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
-  <path d="M 1411.6 422.0 L 1411.6 471.5 Q 1411.6 481.5 1401.6 481.5 L 1023.6 481.5 Q 1013.6 481.5 1013.6 491.5 L 1013.6 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="856.0" y="480.8" width="315.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1013.6" y="495.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SDTError, SyntaxDirectedTranslator, ...</text>
-  <path d="M 1389.0 422.0 L 1389.0 538.5 Q 1389.0 548.5 1379.0 548.5 L 1018.2 548.5 Q 1008.2 548.5 1008.2 558.5 L 1008.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1068.2" y="537.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1198.6" y="552.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
-  <path d="M 1298.3 422.0 L 1298.3 732.5 Q 1298.3 742.5 1288.3 742.5 L 814.9 742.5 Q 804.9 742.5 804.9 752.5 L 804.9 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="979.0" y="731.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1051.6" y="746.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1608.3 422.0 L 1608.3 756.0 Q 1608.3 766.0 1598.3 766.0 L 1057.9 766.0 Q 1047.9 766.0 1047.9 776.0 L 1047.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1265.7" y="755.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1328.1" y="770.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
-  <path d="M 1585.7 422.0 L 1585.7 672.5 Q 1585.7 682.5 1575.7 682.5 L 932.7 682.5 Q 922.7 682.5 922.7 692.5 L 922.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1157.8" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1254.2" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
-  <path d="M 1631.0 422.0 L 1631.0 538.5 Q 1631.0 548.5 1621.0 548.5 L 1042.2 548.5 Q 1032.2 548.5 1032.2 558.5 L 1032.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1201.2" y="537.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1331.6" y="552.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
-  <path d="M 1540.3 422.0 L 1540.3 732.5 Q 1540.3 742.5 1530.3 742.5 L 828.0 742.5 Q 818.0 742.5 818.0 752.5 L 818.0 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1106.6" y="731.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1179.2" y="746.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
-  <path d="M 1653.6 422.0 L 1653.6 471.5 Q 1653.6 481.5 1643.6 481.5 L 1247.6 481.5 Q 1237.6 481.5 1237.6 491.5 L 1237.6 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1137.8" y="480.8" width="199.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1237.6" y="495.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses TACError, TACGenerator</text>
-  <path d="M 157.0 422.0 L 157.0 431.0 Q 157.0 440.0 166.0 440.0 L 728.0 440.0 Q 737.0 440.0 737.0 449.0 L 737.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="398.2" y="429.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="447.0" y="444.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 375.0 422.0 L 375.0 438.0 Q 375.0 448.0 385.0 448.0 L 744.3 448.0 Q 754.3 448.0 754.3 458.0 L 754.3 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="515.9" y="437.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="564.7" y="452.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 617.0 422.0 L 617.0 450.5 Q 617.0 460.5 627.0 460.5 L 761.7 460.5 Q 771.7 460.5 771.7 470.5 L 771.7 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="645.5" y="449.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="694.3" y="464.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 871.0 422.0 L 871.0 454.0 Q 871.0 464.0 861.0 464.0 L 799.0 464.0 Q 789.0 464.0 789.0 474.0 L 789.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="781.2" y="453.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="830.0" y="468.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 1077.0 422.0 L 1077.0 443.5 Q 1077.0 453.5 1067.0 453.5 L 816.3 453.5 Q 806.3 453.5 806.3 463.5 L 806.3 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="892.9" y="442.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="941.7" y="457.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 1321.0 422.0 L 1321.0 443.5 Q 1321.0 453.5 1311.0 453.5 L 833.7 453.5 Q 823.7 453.5 823.7 463.5 L 823.7 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1023.5" y="442.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1072.3" y="457.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <path d="M 1563.0 422.0 L 1563.0 443.5 Q 1563.0 453.5 1553.0 453.5 L 851.0 453.5 Q 841.0 453.5 841.0 463.5 L 841.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="1153.2" y="442.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
-  <text x="1202.0" y="457.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
-  <circle cx="871.0" cy="80.0" r="46.0" fill="#e0e7ff" stroke="#6366f1" stroke-width="2.2"/>
-  <text x="871.0" y="85.0" text-anchor="middle" fill="#312e81" font-size="14" font-weight="600">Developer</text>
-  <rect x="410.4" y="508.0" width="248.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="534.4" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Bottom Up Parser</text>
-  <text x="534.4" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/bottom_up_parser.py]</text>
-  <rect x="902.2" y="1105.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="996.2" y="1132.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Lexer</text>
-  <text x="996.2" y="1150.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/lexer.py]</text>
-  <rect x="777.0" y="212.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="871.0" y="239.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">CLI Entry</text>
-  <text x="871.0" y="257.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/main.py]</text>
-  <rect x="777.0" y="952.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="871.0" y="979.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Parser</text>
-  <text x="871.0" y="997.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/parser.py]</text>
-  <rect x="919.6" y="508.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="1013.6" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Sdt</text>
-  <text x="1013.6" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/sdt.py]</text>
-  <rect x="868.0" y="656.0" width="256.4" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="996.2" y="683.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Semantic Analyzer</text>
-  <text x="996.2" y="701.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/semantic_analyzer.py]</text>
-  <path d="M 651.8 1110.0 L 651.8 1162.0 A 107.2 10.0 0 0 0 866.2 1162.0 L 866.2 1110.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-  <ellipse cx="759.0" cy="1110.0" rx="107.2" ry="10.0" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
-  <text x="759.0" y="1137.0" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="600">Scoped Symbol Table</text>
-  <text x="759.0" y="1154.0" text-anchor="middle" fill="#92400e" font-size="11.5">[src/symbol_table.py]</text>
-  <rect x="1143.6" y="508.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="1237.6" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac</text>
-  <text x="1237.6" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac.py]</text>
-  <rect x="777.0" y="804.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="871.0" y="831.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac Ir</text>
-  <text x="871.0" y="849.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac_ir.py]</text>
-  <rect x="617.6" y="656.0" width="214.4" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="724.8" y="683.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac Verifier</text>
-  <text x="724.8" y="701.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac_verifier.py]</text>
+  <path d="M 992.0 126.0 L 992.0 210.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="783.4" y="157.0" width="417.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="992.0" y="172.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">runs week1, week2, week3, week4, week5, week6, week7, week8</text>
+  <path d="M 566.8 570.0 L 566.8 833.5 Q 566.8 843.5 576.8 843.5 L 1065.8 843.5 Q 1075.8 843.5 1075.8 853.5 L 1075.8 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="758.9" y="832.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="821.3" y="847.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 542.8 570.0 L 542.8 750.0 Q 542.8 760.0 552.8 760.0 L 930.3 760.0 Q 940.3 760.0 940.3 770.0 L 940.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="628.1" y="749.0" width="226.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="741.5" y="764.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
+  <path d="M 518.8 570.0 L 518.8 817.0 Q 518.8 827.0 528.8 827.0 L 822.8 827.0 Q 832.8 827.0 832.8 837.0 L 832.8 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="603.2" y="816.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="675.8" y="831.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 971.0 718.0 L 971.0 751.5 Q 971.0 756.0 975.5 756.0 L 975.5 756.0 Q 980.0 756.0 980.0 760.5 L 980.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="851.9" y="745.0" width="247.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="975.5" y="760.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JUMP_OPS, TACInstruction, ...</text>
+  <path d="M 940.3 274.0 L 940.3 282.8 Q 940.3 291.5 931.5 291.5 L 153.8 291.5 Q 145.0 291.5 145.0 300.2 L 145.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="89.4" y="311.8" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="145.0" y="326.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 955.1 274.0 L 955.1 288.5 Q 955.1 298.5 945.1 298.5 L 397.0 298.5 Q 387.0 298.5 387.0 308.5 L 387.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="331.4" y="315.2" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="387.0" y="330.2" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 969.8 274.0 L 969.8 295.5 Q 969.8 305.5 959.8 305.5 L 639.0 305.5 Q 629.0 305.5 629.0 315.5 L 629.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="573.4" y="318.8" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="629.0" y="333.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 984.6 274.0 L 984.6 302.5 Q 984.6 312.5 974.6 312.5 L 881.0 312.5 Q 871.0 312.5 871.0 322.5 L 871.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="815.4" y="322.2" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="871.0" y="337.2" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 999.4 274.0 L 999.4 309.5 Q 999.4 319.5 1009.4 319.5 L 1103.0 319.5 Q 1113.0 319.5 1113.0 329.5 L 1113.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1057.4" y="325.8" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1113.0" y="340.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 1014.2 274.0 L 1014.2 316.5 Q 1014.2 326.5 1024.2 326.5 L 1345.0 326.5 Q 1355.0 326.5 1355.0 336.5 L 1355.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1299.4" y="329.2" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1355.0" y="344.2" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 1028.9 274.0 L 1028.9 323.5 Q 1028.9 333.5 1038.9 333.5 L 1587.0 333.5 Q 1597.0 333.5 1597.0 343.5 L 1597.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1541.4" y="332.8" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1597.0" y="347.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 1043.7 274.0 L 1043.7 331.8 Q 1043.7 340.5 1052.5 340.5 L 1830.2 340.5 Q 1839.0 340.5 1839.0 349.2 L 1839.0 358.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1783.4" y="336.2" width="111.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1839.0" y="351.2" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">calls run_demo</text>
+  <path d="M 1470.6 570.0 L 1470.6 602.0 Q 1470.6 612.0 1460.6 612.0 L 981.0 612.0 Q 971.0 612.0 971.0 622.0 L 971.0 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="833.8" y="620.0" width="274.4" height="22.0" rx="4" fill="#22222c"/>
+  <text x="971.0" y="635.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses BasicBlock, ControlFlowGraph, ...</text>
+  <path d="M 1494.6 570.0 L 1494.6 683.0 Q 1494.6 693.0 1484.6 693.0 L 1038.0 693.0 Q 1028.0 693.0 1028.0 703.0 L 1028.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1137.7" y="682.0" width="247.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1261.3" y="697.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JUMP_OPS, TACInstruction, ...</text>
+  <path d="M 1446.6 570.0 L 1446.6 595.0 Q 1446.6 605.0 1436.6 605.0 L 755.8 605.0 Q 745.8 605.0 745.8 615.0 L 745.8 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1037.2" y="594.0" width="118.0" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1096.2" y="609.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses verify_tac</text>
+  <path d="M 1004.0 1014.0 L 1004.0 1040.5 Q 1004.0 1050.5 1014.0 1050.5 L 1096.9 1050.5 Q 1106.9 1050.5 1106.9 1060.5 L 1106.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="993.0" y="1039.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1055.4" y="1054.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 980.0 1014.0 L 980.0 1038.0 Q 980.0 1048.0 970.0 1048.0 L 878.2 1048.0 Q 868.2 1048.0 868.2 1058.0 L 868.2 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="851.5" y="1037.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="924.1" y="1052.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1046.0 570.0 L 1046.0 833.5 Q 1046.0 843.5 1056.0 843.5 L 1107.2 843.5 Q 1117.2 843.5 1117.2 853.5 L 1117.2 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1019.2" y="832.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1081.6" y="847.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1022.0 570.0 L 1022.0 750.0 Q 1022.0 760.0 1012.0 760.0 L 991.7 760.0 Q 981.7 760.0 981.7 770.0 L 981.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="888.4" y="749.0" width="226.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1001.8" y="764.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
+  <path d="M 998.0 570.0 L 998.0 817.0 Q 998.0 827.0 988.0 827.0 L 890.0 827.0 Q 880.0 827.0 880.0 837.0 L 880.0 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="866.4" y="816.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="939.0" y="831.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1241.2 718.0 L 1241.2 832.0 Q 1241.2 842.0 1231.2 842.0 L 1012.3 842.0 Q 1002.3 842.0 1002.3 852.0 L 1002.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="998.2" y="831.0" width="247.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1121.8" y="846.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ArrayLiteral, AssignExpr, ...</text>
+  <path d="M 1217.2 718.0 L 1217.2 906.0 Q 1217.2 916.0 1207.2 916.0 L 901.8 916.0 Q 891.8 916.0 891.8 926.0 L 891.8 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="981.9" y="905.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1054.5" y="920.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1277.0 570.0 L 1277.0 837.0 Q 1277.0 847.0 1267.0 847.0 L 1147.9 847.0 Q 1137.9 847.0 1137.9 857.0 L 1137.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1145.0" y="836.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1207.4" y="851.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1235.7 570.0 L 1235.7 746.5 Q 1235.7 756.5 1225.7 756.5 L 1022.7 756.5 Q 1012.7 756.5 1012.7 766.5 L 1012.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1010.8" y="745.5" width="226.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1124.2" y="760.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ASTNode, ArrayLiteral, ...</text>
+  <path d="M 1297.7 570.0 L 1297.7 619.5 Q 1297.7 629.5 1287.7 629.5 L 1215.2 629.5 Q 1205.2 629.5 1205.2 639.5 L 1205.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1090.5" y="618.5" width="322.0" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1251.5" y="633.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalysisResult, SemanticAnalyzer</text>
+  <path d="M 1215.0 570.0 L 1215.0 813.5 Q 1215.0 823.5 1205.0 823.5 L 913.6 823.5 Q 903.6 823.5 903.6 833.5 L 903.6 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="986.7" y="812.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1059.3" y="827.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1256.3 570.0 L 1256.3 679.5 Q 1256.3 689.5 1246.3 689.5 L 1014.0 689.5 Q 1004.0 689.5 1004.0 699.5 L 1004.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="999.8" y="678.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1130.2" y="693.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JumpTargetRecord, TACError, ...</text>
+  <path d="M 1194.3 570.0 L 1194.3 584.5 Q 1194.3 594.5 1184.3 594.5 L 731.8 594.5 Q 721.8 594.5 721.8 604.5 L 721.8 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="899.0" y="583.5" width="118.0" height="22.0" rx="4" fill="#22222c"/>
+  <text x="958.0" y="598.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses verify_tac</text>
+  <path d="M 992.0 866.0 L 992.0 882.0 Q 992.0 892.0 982.0 892.0 L 981.3 892.0 Q 971.3 892.0 971.3 902.0 L 971.3 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="932.9" y="881.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="981.7" y="896.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Program</text>
+  <path d="M 733.8 718.0 L 733.8 738.0 Q 733.8 748.0 743.8 748.0 L 946.0 748.0 Q 956.0 748.0 956.0 758.0 L 956.0 802.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="724.7" y="737.0" width="240.4" height="22.0" rx="4" fill="#22222c"/>
+  <text x="844.9" y="752.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses JUMP_OPS, LABEL_DEF_OPS, ...</text>
+  <path d="M 157.0 422.0 L 157.0 710.0 Q 157.0 720.0 167.0 720.0 L 811.0 720.0 Q 821.0 720.0 821.0 730.0 L 821.0 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="416.4" y="709.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="489.0" y="724.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 399.0 422.0 L 399.0 712.5 Q 399.0 722.5 409.0 722.5 L 1055.5 722.5 Q 1065.5 722.5 1065.5 732.5 L 1065.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="669.8" y="711.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="732.2" y="726.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 665.0 422.0 L 665.0 763.0 Q 665.0 773.0 675.0 773.0 L 1076.2 773.0 Q 1086.2 773.0 1086.2 783.0 L 1086.2 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="813.2" y="762.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="875.6" y="777.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 641.0 422.0 L 641.0 679.5 Q 641.0 689.5 651.0 689.5 L 940.6 689.5 Q 950.6 689.5 950.6 699.5 L 950.6 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="692.6" y="678.5" width="206.4" height="22.0" rx="4" fill="#22222c"/>
+  <text x="795.8" y="693.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_ast, ...</text>
+  <path d="M 617.0 422.0 L 617.0 746.5 Q 617.0 756.5 627.0 756.5 L 834.6 756.5 Q 844.6 756.5 844.6 766.5 L 844.6 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="658.2" y="745.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="730.8" y="760.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 823.0 422.0 L 823.0 440.0 Q 823.0 450.0 813.0 450.0 L 552.8 450.0 Q 542.8 450.0 542.8 460.0 L 542.8 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="412.4" y="465.0" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="542.8" y="480.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses ShiftReduceParser, format_trace</text>
+  <path d="M 919.0 422.0 L 919.0 766.5 Q 919.0 776.5 929.0 776.5 L 1086.5 776.5 Q 1096.5 776.5 1096.5 786.5 L 1096.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="945.4" y="765.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1007.8" y="780.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 895.0 422.0 L 895.0 683.0 Q 895.0 693.0 905.0 693.0 L 951.0 693.0 Q 961.0 693.0 961.0 703.0 L 961.0 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="818.0" y="682.0" width="220.0" height="22.0" rx="4" fill="#22222c"/>
+  <text x="928.0" y="697.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses format_ast, format_errors</text>
+  <path d="M 871.0 422.0 L 871.0 752.7 Q 871.0 760.0 863.7 760.0 L 863.7 760.0 Q 856.4 760.0 856.4 767.3 L 856.4 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="791.1" y="749.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="863.7" y="764.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1125.0 422.0 L 1125.0 764.7 Q 1125.0 766.0 1126.3 766.0 L 1126.3 766.0 Q 1127.5 766.0 1127.5 767.3 L 1127.5 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1063.9" y="755.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1126.3" y="770.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1101.0 422.0 L 1101.0 672.5 Q 1101.0 682.5 1091.0 682.5 L 1002.0 682.5 Q 992.0 682.5 992.0 692.5 L 992.0 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="950.1" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1046.5" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
+  <path d="M 1149.0 422.0 L 1149.0 538.5 Q 1149.0 548.5 1159.0 548.5 L 1171.2 548.5 Q 1181.2 548.5 1181.2 558.5 L 1181.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1034.7" y="537.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1165.1" y="552.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
+  <path d="M 1389.0 422.0 L 1389.0 763.0 Q 1389.0 773.0 1379.0 773.0 L 1158.2 773.0 Q 1148.2 773.0 1148.2 783.0 L 1148.2 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1206.2" y="762.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1268.6" y="777.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1343.7 422.0 L 1343.7 672.5 Q 1343.7 682.5 1333.7 682.5 L 1033.0 682.5 Q 1023.0 682.5 1023.0 692.5 L 1023.0 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1086.9" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1183.3" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
+  <path d="M 1366.3 422.0 L 1366.3 457.5 Q 1366.3 467.5 1356.3 467.5 L 1032.0 467.5 Q 1022.0 467.5 1022.0 477.5 L 1022.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="864.4" y="473.8" width="315.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1022.0" y="488.8" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SDTError, SyntaxDirectedTranslator, ...</text>
+  <path d="M 1411.6 422.0 L 1411.6 545.5 Q 1411.6 555.5 1401.6 555.5 L 1239.2 555.5 Q 1229.2 555.5 1229.2 565.5 L 1229.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1190.0" y="544.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1320.4" y="559.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
+  <path d="M 1321.0 422.0 L 1321.0 739.5 Q 1321.0 749.5 1311.0 749.5 L 925.4 749.5 Q 915.4 749.5 915.4 759.5 L 915.4 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1045.6" y="738.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1118.2" y="753.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1608.3 422.0 L 1608.3 756.0 Q 1608.3 766.0 1598.3 766.0 L 1168.6 766.0 Q 1158.6 766.0 1158.6 776.0 L 1158.6 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1321.0" y="755.0" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1383.4" y="770.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1585.7 422.0 L 1585.7 672.5 Q 1585.7 682.5 1575.7 682.5 L 1043.4 682.5 Q 1033.4 682.5 1033.4 692.5 L 1033.4 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1213.1" y="671.5" width="192.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1309.5" y="686.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
+  <path d="M 1631.0 422.0 L 1631.0 538.5 Q 1631.0 548.5 1621.0 548.5 L 1263.2 548.5 Q 1253.2 548.5 1253.2 558.5 L 1253.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1311.7" y="537.5" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1442.1" y="552.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
+  <path d="M 1563.0 422.0 L 1563.0 739.5 Q 1563.0 749.5 1553.0 749.5 L 937.2 749.5 Q 927.2 749.5 927.2 759.5 L 927.2 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1172.5" y="738.5" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1245.1" y="753.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1653.6 422.0 L 1653.6 471.5 Q 1653.6 481.5 1643.6 481.5 L 1244.0 481.5 Q 1234.0 481.5 1234.0 491.5 L 1234.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1344.0" y="470.5" width="199.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1443.8" y="485.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses TACError, TACGenerator</text>
+  <path d="M 1839.0 422.0 L 1839.0 752.5 Q 1839.0 762.5 1829.0 762.5 L 1178.9 762.5 Q 1168.9 762.5 1168.9 772.5 L 1168.9 1103.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1441.5" y="751.5" width="124.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1503.9" y="766.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">tokenizes source</text>
+  <path d="M 1895.6 422.0 L 1895.6 475.0 Q 1895.6 485.0 1885.6 485.0 L 1480.6 485.0 Q 1470.6 485.0 1470.6 495.0 L 1470.6 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1404.8" y="482.5" width="131.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1470.6" y="497.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses optimize_tac</text>
+  <path d="M 1820.1 422.0 L 1820.1 669.0 Q 1820.1 679.0 1810.1 679.0 L 1053.7 679.0 Q 1043.7 679.0 1043.7 689.0 L 1043.7 950.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1335.5" y="668.0" width="192.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1431.9" y="683.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses Parser, format_errors</text>
+  <path d="M 1857.9 422.0 L 1857.9 535.0 Q 1857.9 545.0 1847.9 545.0 L 1287.2 545.0 Q 1277.2 545.0 1277.2 555.0 L 1277.2 654.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1437.1" y="534.0" width="260.8" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1567.5" y="549.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses SemanticAnalyzer, format_errors</text>
+  <path d="M 1801.2 422.0 L 1801.2 736.0 Q 1801.2 746.0 1791.2 746.0 L 949.0 746.0 Q 939.0 746.0 939.0 756.0 L 939.0 1098.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1297.5" y="735.0" width="145.2" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1370.1" y="750.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">populates &amp; queries</text>
+  <path d="M 1876.8 422.0 L 1876.8 468.0 Q 1876.8 478.0 1866.8 478.0 L 1268.0 478.0 Q 1258.0 478.0 1258.0 488.0 L 1258.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1467.6" y="467.0" width="199.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1567.4" y="482.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">uses TACError, TACGenerator</text>
+  <path d="M 133.0 422.0 L 133.0 429.0 Q 133.0 436.0 140.0 436.0 L 738.4 436.0 Q 745.4 436.0 745.4 443.0 L 745.4 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="390.4" y="425.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="439.2" y="440.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 375.0 422.0 L 375.0 434.0 Q 375.0 444.0 385.0 444.0 L 750.2 444.0 Q 760.2 444.0 760.2 454.0 L 760.2 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="518.8" y="433.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="567.6" y="448.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 593.0 422.0 L 593.0 443.5 Q 593.0 453.5 603.0 453.5 L 765.1 453.5 Q 775.1 453.5 775.1 463.5 L 775.1 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="635.3" y="442.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="684.1" y="457.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 847.0 422.0 L 847.0 447.0 Q 847.0 457.0 837.0 457.0 L 800.0 457.0 Q 790.0 457.0 790.0 467.0 L 790.0 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="769.7" y="446.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="818.5" y="461.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 1077.0 422.0 L 1077.0 443.5 Q 1077.0 453.5 1067.0 453.5 L 814.8 453.5 Q 804.8 453.5 804.8 463.5 L 804.8 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="892.1" y="442.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="940.9" y="457.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 1298.3 422.0 L 1298.3 436.5 Q 1298.3 446.5 1288.3 446.5 L 829.7 446.5 Q 819.7 446.5 819.7 456.5 L 819.7 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1010.2" y="435.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1059.0" y="450.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 1540.3 422.0 L 1540.3 436.5 Q 1540.3 446.5 1530.3 446.5 L 844.6 446.5 Q 834.6 446.5 834.6 456.5 L 834.6 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1138.7" y="435.5" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1187.5" y="450.5" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <path d="M 1782.3 422.0 L 1782.3 433.0 Q 1782.3 443.0 1772.3 443.0 L 859.4 443.0 Q 849.4 443.0 849.4 453.0 L 849.4 506.0" fill="none" stroke="#e5a95d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1267.1" y="432.0" width="97.6" height="22.0" rx="4" fill="#22222c"/>
+  <text x="1315.9" y="447.0" text-anchor="middle" fill="#e4e4e7" font-size="11.5" font-weight="500">reads source</text>
+  <circle cx="992.0" cy="80.0" r="46.0" fill="#e0e7ff" stroke="#6366f1" stroke-width="2.2"/>
+  <text x="992.0" y="85.0" text-anchor="middle" fill="#312e81" font-size="14" font-weight="600">Developer</text>
+  <rect x="418.8" y="508.0" width="248.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="542.8" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Bottom Up Parser</text>
+  <text x="542.8" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/bottom_up_parser.py]</text>
+  <rect x="877.0" y="656.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="971.0" y="683.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Cfg</text>
+  <text x="971.0" y="701.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/cfg.py]</text>
+  <rect x="1023.2" y="1105.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1117.2" y="1132.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Lexer</text>
+  <text x="1117.2" y="1150.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/lexer.py]</text>
+  <rect x="898.0" y="212.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="992.0" y="239.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">CLI Entry</text>
+  <text x="992.0" y="257.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/main.py]</text>
+  <rect x="1376.0" y="508.0" width="189.2" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1470.6" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Optimizer</text>
+  <text x="1470.6" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/optimizer.py]</text>
+  <rect x="898.0" y="952.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="992.0" y="979.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Parser</text>
+  <text x="992.0" y="997.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/parser.py]</text>
+  <rect x="928.0" y="508.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1022.0" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Sdt</text>
+  <text x="1022.0" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/sdt.py]</text>
+  <rect x="1101.0" y="656.0" width="256.4" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1229.2" y="683.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Semantic Analyzer</text>
+  <text x="1229.2" y="701.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/semantic_analyzer.py]</text>
+  <path d="M 772.8 1110.0 L 772.8 1162.0 A 107.2 10.0 0 0 0 987.2 1162.0 L 987.2 1110.0 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <ellipse cx="880.0" cy="1110.0" rx="107.2" ry="10.0" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+  <text x="880.0" y="1137.0" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="600">Scoped Symbol Table</text>
+  <text x="880.0" y="1154.0" text-anchor="middle" fill="#92400e" font-size="11.5">[src/symbol_table.py]</text>
+  <rect x="1152.0" y="508.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1246.0" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac</text>
+  <text x="1246.0" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac.py]</text>
+  <rect x="898.0" y="804.0" width="188.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="992.0" y="831.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac Ir</text>
+  <text x="992.0" y="849.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac_ir.py]</text>
+  <rect x="626.6" y="656.0" width="214.4" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="733.8" y="683.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Tac Verifier</text>
+  <text x="733.8" y="701.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/tac_verifier.py]</text>
   <rect x="42.0" y="360.0" width="206.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
   <text x="145.0" y="387.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Week01 Demo</text>
   <text x="145.0" y="405.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/week01_demo.py]</text>
@@ -225,9 +267,12 @@
   <rect x="1494.0" y="360.0" width="206.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
   <text x="1597.0" y="387.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Week07 Demo</text>
   <text x="1597.0" y="405.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/week07_demo.py]</text>
-  <rect x="694.4" y="508.0" width="189.2" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="789.0" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Sample Zara Source</text>
-  <text x="789.0" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[samples/*.zara]</text>
-  <text x="871.0" y="1202.0" text-anchor="middle" fill="#9ca3af" font-size="11.5">gitdiagram.com/nexuskem/zara-programming-language-compiler</text>
+  <rect x="1736.0" y="360.0" width="206.0" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1839.0" y="387.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Week08 Demo</text>
+  <text x="1839.0" y="405.0" text-anchor="middle" fill="#115e59" font-size="11.5">[src/week08_demo.py]</text>
+  <rect x="702.8" y="508.0" width="189.2" height="62.0" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="797.4" y="535.0" text-anchor="middle" fill="#134e4a" font-size="13.5" font-weight="600">Sample Zara Source</text>
+  <text x="797.4" y="553.0" text-anchor="middle" fill="#115e59" font-size="11.5">[samples/*.zara]</text>
+  <text x="992.0" y="1202.0" text-anchor="middle" fill="#9ca3af" font-size="11.5">gitdiagram.com/nexuskem/zara-programming-language-compiler</text>
   </g>
 </svg>
