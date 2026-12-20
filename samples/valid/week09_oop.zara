@@ -1,0 +1,79 @@
+// Week 9 sample Zara program: OOP support
+// Demonstrates class hierarchy (inheritance), method overriding,
+// object creation (new), and method calls (including inherited calls).
+
+class Animal {
+    String name;
+
+    method setName(String n): Void {
+        this.name = n;
+    }
+
+    method getName(): String {
+        return this.name;
+    }
+
+    method speak(): String {
+        return "...";
+    }
+
+    method describe(): String {
+        return this.getName();
+    }
+}
+
+class Dog extends Animal {
+    Integer age;
+
+    method setAge(Integer a): Void {
+        this.age = a;
+    }
+
+    method getAge(): Integer {
+        return this.age;
+    }
+
+    // Method overriding (inheritance): Dog provides its own speak().
+    method speak(): String {
+        return "Woof";
+    }
+
+    method info(): String {
+        String who = this.describe();
+        String sound = this.speak();
+        return who;
+    }
+}
+
+class Puppy extends Dog {
+    // Deeper inheritance level (Animal -> Dog -> Puppy).
+    method speak(): String {
+        return "Yip";
+    }
+}
+
+function announce(String label, String value): Void {
+    String msg = label;
+}
+
+function main(): Integer {
+    Dog dog = new Dog();
+    dog.setName("Rex");
+    dog.setAge(3);
+
+    String dogName = dog.getName();      // inherited from Animal
+    String dogSound = dog.speak();        // overridden in Dog
+    Integer dogAge = dog.getAge();
+
+    Puppy pup = new Puppy();
+    pup.setName("Bean");
+    String pupSound = pup.speak();        // overridden in Puppy
+    String pupWho = pup.describe();       // inherited from Animal via Dog
+
+    Animal a = pup;                       // subclass assignable to superclass
+    String polySound = a.speak();         // method call through base-typed reference
+
+    announce("dog", dogName);
+    announce("sound", pupSound);
+    return 0;
+}
