@@ -14,6 +14,7 @@ from src.week05_demo import run_demo as run_week5_demo
 from src.week06_demo import run_demo as run_week6_demo
 from src.week07_demo import run_demo as run_week7_demo
 from src.week08_demo import run_demo as run_week8_demo
+from src.week09_demo import run_demo as run_week9_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -136,6 +137,19 @@ def build_parser() -> argparse.ArgumentParser:
         default=False,
         help="Print only the optimized TAC listing and summary",
     )
+    week9_parser = subparsers.add_parser("week9", help="Run Week 9 OOP support demo")
+    week9_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week09_oop.zara",
+        help="Path to a .zara source file",
+    )
+    week9_parser.add_argument(
+        "--quads",
+        action="store_true",
+        default=False,
+        help="Also print the indexed quadruple table",
+    )
     return parser
 
 
@@ -176,6 +190,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             show_diff=args.show_diff,
             show_verification=True,
         )
+    if args.command == "week9":
+        return run_week9_demo(Path(args.source), show_quads=args.quads)
     return 1
 
 
