@@ -144,3 +144,20 @@ Every AST reduction appends a `TraceStep` recording the step number, source loca
 
 ### Diff View and Week 8 Testing
 `OptimizedTACProgram` exposes `format_diff()` (unified before/after TAC diff via `difflib`), `format_blocks()`, `format_changes()`, `format_stats()`, and `format_verification()`. `src/week08_demo.py` wires the `week8` CLI command (`--blocks`, `--no-diff`, `--no-changes`, `--opt-only`), exercised on `samples/valid/week08_optimization.zara`. Tests in `tests/test_optimizer.py` cover CFG/loop detection, constant folding, DCE, LICM (nested loops, preheaders, unsafe divisions), runtime semantic equivalence via a TAC interpreter, all valid Week 1–8 samples, and CLI modes.
+
+---
+
+## 10. Week 10: Machine Code Generation (`ZaraASM`)
+
+### Modular Codegen Architecture
+To keep the backend easy to read and maintain, Week 10 is split across four small modules:
+- **`src/zara_asm.py`:** Defines `AsmInstruction`, `ClassLayout`, `FrameLayout`, `AsmProgram`, and literal/formatting helpers (`format_asm()`, `format_layouts()`, `stats()`).
+- **`src/asm_layout.py`:** Extracts inherited class field byte offsets (8-byte word slots, parent fields placed first so subclass references remain offset-compatible), resolved method dispatch tables (vtables), global variable declarations, interned string literals (`.data` / `.str`), and per-subprogram stack frame maps (`[FP+16]` onward for arguments, `[FP-8]` downward for locals and temporaries).
+- **`src/codegen.py`:** Implements `ZaraCodeGenerator`, lowering either raw Week 7 TAC or Week 8 optimized TAC into register-based `ZaraASM`:
+  - **Calling Convention:** Arguments are pushed right-to-left; methods push the implicit `this` pointer last so it sits at `[FP+16]` (explicit args start at `[FP+24]`). Return values travel in `R0`, and callers reclaim argument slots with `ADD SP, SP, <bytes>`.
+  - **Arithmetic, Control Flow, and Containers:** `*`, `/`, `-`, and unary `-` emit `MUL`, `DIV`, `SUB`, and `NEG`. Relational/equality checks (`>`, `==`) emit `CMP` with `JG`/`JEQ`/`JMP`, and branches emit `CMP`/`JEQ`/`JNE`/`JMP`. Arrays and stacks lower to `ALLOC_ARRAY`, indexed `LOAD`/`STORE`, `ALLOC_STACK`, and `STACK_PUSH`/`POP`/`PEEK`/`EMPTY`.
+  - **OOP Lowering:** `new` emits `ALLOC_OBJ` with resolved object byte size; member accesses use resolved `ClassLayout` offsets (`[R1+<offset>]`); method calls push the receiver and emit `CALL_VIRTUAL <method>` for dynamic dispatch through the object's class vtable (while `super.<method>()` resolves statically with `CALL`).
+- **`src/zara_vm.py`:** A lightweight register/stack/heap VM that executes generated `ZaraASM` programs directly to verify runtime semantics (including recursion, containers, inheritance, and polymorphic method dispatch).
+
+### Week 10 Demo and Verification
+`src/week10_demo.py` wires the `week10` CLI subcommand (`--optimize`, `--layouts`, `--run`, `--out`) into `src/main.py` and exercises `samples/valid/week10_codegen.zara`. Tests in `tests/test_codegen.py` verify arithmetic precedence, control flow, recursive stack frames, arrays/stacks, inheritance layouts and virtual dispatch, raw-vs-optimized runtime equivalence (`Return value (R0): 96`, 490 vs 484 VM steps), compilation of all valid Week 1–10 samples, and CLI modes.
