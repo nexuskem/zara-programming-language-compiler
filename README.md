@@ -55,10 +55,14 @@ python3 -m src.main week8 samples/valid/week08_optimization.zara
 
 # Run the Week 9 OOP support demo
 python3 -m src.main week9 samples/valid/week09_oop.zara
+
+# Run the Week 10 machine code generation (ZaraASM) demo
+python3 -m src.main week10 samples/valid/week10_codegen.zara
+python3 -m src.main week10 samples/valid/week10_codegen.zara --layouts --run
 ```
 
 ## Project Layout
-- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `bottom_up_parser.py`, `semantic_analyzer.py`, `sdt.py`, `tac_ir.py`, `tac_verifier.py`, `tac.py`, `cfg.py`, `optimizer.py`, `week01_demo.py`–`week09_demo.py`, `main.py`)
+- `src/` — Compiler modules (`symbol_table.py`, `lexer.py`, `parser.py`, `bottom_up_parser.py`, `semantic_analyzer.py`, `sdt.py`, `tac_ir.py`, `tac_verifier.py`, `tac.py`, `cfg.py`, `optimizer.py`, `zara_asm.py`, `asm_layout.py`, `codegen.py`, `zara_vm.py`, `week01_demo.py`–`week10_demo.py`, `main.py`)
 - `samples/` — Valid and invalid `.zara` sample programs
 - `tests/` — Unit and sample integration tests
 - `docs/` — Language specification, technical report, contribution report, weekly updates, and architecture diagram (`architecture.svg`)

@@ -62,3 +62,9 @@ Project: Zara Programming Language Compiler
 - Samples and tests: `samples/valid/week08_optimization.zara`, `tests/test_optimizer.py`
 - Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-08.md`, `docs/architecture.svg`, `README.md`
 - Member commits / PR notes: Basic-block CFG and natural loop detection, constant folding with intra-block propagation, liveness-based dead code and unreachable block elimination, loop-invariant code motion with preheader creation, unified before/after TAC diff, and `week8` CLI/demo.
+
+### Week 10 - Machine Code Generation (`week10/machine-code-generation`)
+- Code: `src/zara_asm.py`, `src/asm_layout.py`, `src/codegen.py`, `src/zara_vm.py`, `src/week10_demo.py`, `src/main.py`
+- Samples and tests: `samples/valid/week10_codegen.zara`, `tests/test_codegen.py`
+- Docs: `docs/technical-report.md`, `docs/contribution-report.md`, `docs/weekly-updates/week-10.md`, `docs/architecture.svg`, `README.md`
+- Member commits / PR notes: Split `ZaraASM` backend into IR/formatters, class/vtable and stack frame layout analysis, TAC-to-`ZaraASM` lowering (raw and optimized TAC), lightweight `ZaraVM` runtime verifier, `week10` CLI/demo (`--optimize`, `--layouts`, `--run`, `--out`), and end-to-end tests.

@@ -1,0 +1,99 @@
+// Week 10 sample Zara program: Machine Code Generation (ZaraASM)
+// Covers arithmetic expressions, control flow (if-else, for, while, do-while),
+// arrays, stacks, functions, object creation, inheritance, and method calls.
+
+Integer passingMark = 50;
+Array<Integer> checkpoints[3];
+Stack<Integer> bonusStack;
+
+class Account {
+    Integer balance;
+
+    method setBalance(Integer amount): Void {
+        this.balance = amount;
+    }
+
+    method getBalance(): Integer {
+        return this.balance;
+    }
+
+    method bonusRate(): Integer {
+        return 2;
+    }
+}
+
+class PremiumAccount extends Account {
+    Integer extraBonus;
+
+    method setExtra(Integer extra): Void {
+        this.extraBonus = extra;
+    }
+
+    // Overrides Account.bonusRate() to demonstrate virtual method dispatch.
+    method bonusRate(): Integer {
+        return 5;
+    }
+
+    method totalWithPenalty(Integer penalty): Integer {
+        Integer base = this.getBalance();
+        Integer rate = this.bonusRate();
+        return base * rate - penalty - -this.extraBonus;
+    }
+}
+
+function adjustScore(Integer raw, Integer deduction): Integer {
+    Integer scaled = (raw * 2 - deduction) / 2;
+    return scaled;
+}
+
+function main(): Integer {
+    // 1. Object creation, field writes, inherited & overridden method calls
+    PremiumAccount acct = new PremiumAccount();
+    acct.setBalance(12);
+    acct.setExtra(4);
+    Integer accountScore = acct.totalWithPenalty(10); // 12 * 5 - 10 + 4 = 54
+
+    // Polymorphic call through base-typed reference
+    Account ref = acct;
+    Integer rate = ref.bonusRate(); // dispatches to PremiumAccount.bonusRate -> 5
+
+    // 2. Arithmetic expression and function call
+    Integer total = adjustScore(accountScore, 6); // (54 * 2 - 6) / 2 = 51
+
+    // 3. Control flow: for loop + arrays + stack
+    for (Integer i = 3; i > 0; i = i - 1) {
+        Integer idx = i - 1;
+        checkpoints[idx] = i * 5;
+        bonusStack.push(checkpoints[idx]);
+    }
+
+    // 4. Control flow: while loop draining the stack
+    Integer stackSum = 0;
+    Integer remaining = 3;
+    while (remaining > 0) {
+        Integer top = bonusStack.pop();
+        stackSum = stackSum - -top;
+        remaining = remaining - 1;
+    }
+    if (bonusStack.isEmpty()) {
+        stackSum = stackSum - 0;
+    }
+    // stackSum = 15 + 10 + 5 = 30
+
+    // 5. Control flow: do-while loop
+    Integer ticks = 3;
+    do {
+        total = total - -rate;
+        ticks = ticks - 1;
+    } while (ticks > 0);
+    // total = 51 + 15 = 66
+
+    // 6. Conditional branch (if-else)
+    if (total > passingMark) {
+        total = total - -stackSum; // 66 + 30 = 96
+    } else {
+        total = total - 10;
+    }
+
+    return total;
+}
