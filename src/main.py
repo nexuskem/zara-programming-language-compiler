@@ -15,6 +15,7 @@ from src.week06_demo import run_demo as run_week6_demo
 from src.week07_demo import run_demo as run_week7_demo
 from src.week08_demo import run_demo as run_week8_demo
 from src.week09_demo import run_demo as run_week9_demo
+from src.week10_demo import run_demo as run_week10_demo
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -150,6 +151,38 @@ def build_parser() -> argparse.ArgumentParser:
         default=False,
         help="Also print the indexed quadruple table",
     )
+    week10_parser = subparsers.add_parser("week10", help="Run Week 10 machine code generation (ZaraASM) demo")
+    week10_parser.add_argument(
+        "source",
+        nargs="?",
+        default="samples/valid/week10_codegen.zara",
+        help="Path to a .zara source file",
+    )
+    week10_parser.add_argument(
+        "--optimize",
+        action="store_true",
+        default=False,
+        help="Run Week 8 TAC optimizations before generating ZaraASM",
+    )
+    week10_parser.add_argument(
+        "--layouts",
+        action="store_true",
+        default=False,
+        help="Print class field/vtable layouts and subprogram stack frames",
+    )
+    week10_parser.add_argument(
+        "--run",
+        dest="execute",
+        action="store_true",
+        default=False,
+        help="Execute the generated ZaraASM on the lightweight ZaraVM verifier",
+    )
+    week10_parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="Optional output file path for the generated ZaraASM listing",
+    )
     return parser
 
 
@@ -192,6 +225,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         )
     if args.command == "week9":
         return run_week9_demo(Path(args.source), show_quads=args.quads)
+    if args.command == "week10":
+        return run_week10_demo(
+            Path(args.source),
+            optimize=args.optimize,
+            show_layouts=args.layouts,
+            execute=args.execute,
+            output_path=args.out,
+        )
     return 1
 
 
